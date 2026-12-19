@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>CHIEF. — Chief Great Taste Officer | Full Site Mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#faf9f7; 
+  --surface:#ffffff; --surface2:#f3f1ec;
+  --ink:#111110; --ink2:#55534e; --line:#ddd9d2;
+  --accent:#b40f24; --accent-ink:#ffffff;
+  --ok:#1c7a3d; --sold:#a09c94;
+  --bar:#111110; --bar-ink:#f5f3ef;
+  --shadow:0 10px 30px rgba(20,18,12,.10);
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#101010; --surface:#181818; --surface2:#1f1f1f;
+    --ink:#f2f0eb; --ink2:#a8a49b; --line:#333230;
+    --accent:#e0344a; --accent-ink:#ffffff;
+    --ok:#4cc06e; --sold:#6d6a63;
+    --bar:#000000; --bar-ink:#f5f3ef;
+    --shadow:0 10px 30px rgba(0,0,0,.5);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{max-width:100%;display:block}
+a{color:inherit}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+button{font:inherit;cursor:pointer}
+h1,h2,h3{line-height:1.08;letter-spacing:-.01em;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+/* announcement bar */
+.announce{background:var(--accent);color:var(--accent-ink);text-align:center;font-weight:700;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;padding:.5rem 1rem}
+.announce span{opacity:.85;font-weight:500;text-transform:none;letter-spacing:0}
+/* header */
+header.site{position:sticky;top:0;z-index:60;background:var(--bg);border-bottom:1px solid var(--line)}
+.header-in{display:flex;align-items:center;gap:14px;padding:.65rem 0}
+.logo img{height:34px;width:auto;mix-blend-mode:multiply}
+@media (prefers-color-scheme: dark){.logo img{filter:invert(1);mix-blend-mode:screen}}
+.logo{flex:0 0 auto;display:flex;align-items:center;padding:4px 0}
+nav.main{display:flex;flex-wrap:wrap;gap:2px;margin-left:8px}
+nav.main a{text-decoration:none;font-weight:600;font-size:.86rem;padding:.5rem .55rem;border-radius:8px;white-space:nowrap}
+nav.main a:hover{background:var(--surface2)}
+.header-actions{margin-left:auto;display:flex;gap:6px;align-items:center}
+.icon-btn{background:none;border:1px solid transparent;border-radius:10px;padding:.45rem .6rem;font-weight:600;font-size:.86rem;color:var(--ink);display:inline-flex;align-items:center;gap:6px;min-height:2.5rem}
+.icon-btn:hover{background:var(--surface2)}
+.cart-count{background:var(--accent);color:#fff;border-radius:999px;font-size:.72rem;font-weight:800;padding:.05rem .42rem}
+.burger{display:none}
+@media (max-width:900px){
+  nav.main{display:none}
+  .burger{display:inline-flex}
+  nav.main.open{display:flex;position:absolute;top:100%;left:0;right:0;background:var(--bg);flex-direction:column;padding:10px 20px 16px;border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
+  nav.main.open a{padding:.7rem .4rem;font-size:1rem;border-bottom:1px solid var(--line)}
+}
+/* hero carousel */
+.hero{position:relative;background:#0d0d0d;color:#fff;overflow:hidden}
+.hero-track{display:block}
+.hero-slide{display:none;grid-template-columns:1.05fr .95fr;align-items:stretch}
+.hero-slide.on{display:grid}
+.hero-copy{padding:clamp(28px,6vw,72px);display:flex;flex-direction:column;justify-content:center;gap:16px}
+.hero-copy .kick{font-size:.78rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#ff5b74}
+.hero-copy h1{font-size:clamp(2rem,5.2vw,3.9rem);font-weight:900;text-transform:uppercase}
+.hero-copy p{color:#cfccc6;max-width:46ch;margin:0}
+.hero-img{min-height:340px;background:#1a1a1a}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+.hero-nav{position:absolute;bottom:16px;left:0;right:0;display:flex;justify-content:center;gap:8px;align-items:center}
+.hero-dot{width:34px;height:5px;border-radius:99px;border:0;background:rgba(255,255,255,.35);padding:0;min-height:0}
+.hero-dot.on{background:#fff}
+.hero-arrow{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.45);color:#fff;border:0;border-radius:50%;width:44px;height:44px;font-size:1.2rem;display:flex;align-items:center;justify-content:center}
+.hero-arrow.prev{left:12px}.hero-arrow.next{right:12px}
+@media (max-width:760px){.hero-slide{grid-template-columns:1fr}.hero-img{height:290px;min-height:0;order:-1}.hero-copy{padding:26px 22px 54px}}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--ink);color:var(--bg);border:1px solid var(--ink);font-weight:700;padding:.72rem 1.4rem;border-radius:999px;text-decoration:none;font-size:.95rem;min-height:2.9rem}
+.btn:hover{opacity:.88}
+.btn.accent{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.light{background:#fff;color:#111;border-color:#fff}
+.btn.block{width:100%}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+/* sections */
+section{padding:clamp(36px,6vw,72px) 0}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(1.5rem,3.4vw,2.3rem);font-weight:900;text-transform:uppercase}
+.sec-head p{color:var(--ink2);margin:.35rem 0 0;max-width:60ch}
+.link-arrow{font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:2px;white-space:nowrap}
+/* product grid + cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+@media (max-width:520px){.grid{grid-template-columns:repeat(2,1fr);gap:12px}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .15s ease, box-shadow .15s ease}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.card .thumb{aspect-ratio:4/5;background:var(--surface2);overflow:hidden;position:relative}
+.card .thumb img{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;top:10px;left:10px;background:var(--accent);color:#fff;font-size:.68rem;font-weight:800;letter-spacing:.05em;padding:.22rem .5rem;border-radius:6px;text-transform:uppercase}
+.badge.dark{background:#111}
+.badge.soldb{background:var(--sold)}
+.card .meta{padding:12px 14px 14px;display:flex;flex-direction:column;gap:3px}
+.card .meta .t{font-weight:700;font-size:.92rem;line-height:1.3}
+.card .meta .ty{color:var(--ink2);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+.price{font-weight:800}
+.price .was{color:var(--ink2);text-decoration:line-through;font-weight:500;margin-right:6px;font-size:.9em}
+.price .off{color:var(--accent);font-size:.8em;font-weight:800;margin-left:6px}
+.stock-note{font-size:.78rem;color:var(--ok);font-weight:600}
+.stock-note.low{color:var(--accent)}
+.stock-note.out{color:var(--sold)}
+/* collection tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.tile{position:relative;border-radius:var(--radius);overflow:hidden;text-decoration:none;aspect-ratio:4/3;background:#141414;color:#fff}
+.tile img{width:100%;height:100%;object-fit:cover;opacity:.82}
+.tile span{position:absolute;left:14px;bottom:12px;font-weight:900;text-transform:uppercase;font-size:1.05rem;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.tile small{position:absolute;left:14px;bottom:36px;font-weight:600;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:#ffd7dd}
+/* story / fabric bands */
+.band{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,52px);align-items:center}
+@media (max-width:820px){.two{grid-template-columns:1fr}}
+.two img{border-radius:var(--radius);width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+.kick{font-size:.76rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.big{font-size:clamp(1.6rem,3.6vw,2.5rem);font-weight:900;text-transform:uppercase;line-height:1.05}
+.lede{color:var(--ink2);font-size:1.05rem}
+.spec-list{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
+.spec-list li{display:flex;gap:10px;align-items:baseline}
+.spec-list li::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--accent);flex:0 0 auto;transform:translateY(-1px)}
+/* testimonials */
+.quotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.quote{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.quote p{font-size:1.02rem;font-weight:600;margin:0 0 10px}
+.quote footer{color:var(--ink2);font-size:.85rem}
+.quote footer b{color:var(--ink);display:block}
+/* trust strip */
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.trust div{background:var(--surface2);border-radius:var(--radius);padding:16px}
+.trust b{display:block;margin-bottom:4px}
+.trust p{margin:0;color:var(--ink2);font-size:.9rem}
+/* product page */
+.pd{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(20px,4vw,48px);align-items:start}
+@media (max-width:860px){.pd{grid-template-columns:1fr}}
+.gal-main{border-radius:var(--radius);overflow:hidden;background:var(--surface2);aspect-ratio:4/5}
+.gal-main img{width:100%;height:100%;object-fit:cover}
+.gal-thumbs{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.gal-thumbs button{border:2px solid transparent;border-radius:10px;padding:0;overflow:hidden;width:70px;height:84px;background:var(--surface2)}
+.gal-thumbs button.on{border-color:var(--accent)}
+.gal-thumbs img{width:100%;height:100%;object-fit:cover}
+.pd h1{font-size:clamp(1.5rem,3.4vw,2.2rem);font-weight:900;text-transform:uppercase}
+.pd .sub{color:var(--ink2);margin-top:4px}
+.size-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.size-pill{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:.5rem .8rem;font-weight:700;min-width:52px;position:relative}
+.size-pill:hover{border-color:var(--ink)}
+.size-pill.on{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.size-pill.out{color:var(--sold);border-style:dashed;text-decoration:line-through}
+.size-pill .only{position:absolute;top:-9px;right:-6px;background:var(--accent);color:#fff;font-size:.6rem;font-weight:800;border-radius:99px;padding:.05rem .35rem;text-decoration:none}
+.field label{display:block;font-weight:700;font-size:.85rem;margin-bottom:6px}
+.field input,.field select{width:100%;padding:.65rem .8rem;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit}
+.finder{background:var(--surface2);border-radius:var(--radius);padding:18px;margin-top:18px}
+.finder .row{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}
+@media (max-width:560px){.finder .row{grid-template-columns:1fr 1fr}}
+.finder .result{margin-top:12px;font-weight:700}
+details.acc{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin-top:10px}
+details.acc summary{cursor:pointer;font-weight:700;padding:14px 16px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc .acc-body{padding:0 16px 16px;color:var(--ink2)}
+table.chart{border-collapse:collapse;width:100%;font-size:.9rem;background:var(--surface)}
+table.chart th,table.chart td{border:1px solid var(--line);padding:.5rem .6rem;text-align:center}
+table.chart th{background:var(--surface2);font-weight:800}
+table.chart td:first-child,table.chart th:first-child{text-align:left;font-weight:700}
+.chart-scroll{overflow-x:auto;border-radius:12px}
+/* faq */
+.faq-sec h3{font-size:1.15rem;font-weight:900;text-transform:uppercase;margin:26px 0 6px}
+/* fixes */
+.fix-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+@media (max-width:760px){.fix-grid{grid-template-columns:1fr}}
+.fix-grid>div{padding:20px;background:var(--surface)}
+.fix-grid .prob{background:var(--surface2)}
+.fix-grid h3{font-size:1rem;margin-bottom:12px;text-transform:uppercase;letter-spacing:.04em}
+.fix-grid ul{margin:0;padding-left:1.1rem;display:grid;gap:10px}
+.fix-grid li{color:var(--ink2)}
+.fix-grid li b{color:var(--ink)}
+/* footer */
+footer.site{background:#0d0d0d;color:#cfccc6;margin-top:0}
+footer.site .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px;padding:44px 0}
+footer.site h4{color:#fff;font-size:.85rem;text-transform:uppercase;letter-spacing:.12em;margin:0 0 12px}
+footer.site a{display:block;color:#cfccc6;text-decoration:none;padding:.28rem 0;font-size:.92rem}
+footer.site a:hover{color:#fff}
+footer.site .fine{border-top:1px solid #2a2a2a;padding:16px 0 22px;font-size:.82rem;color:#8f8c86;display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
+/* drawer / modal */
+.overlay{position:fixed;inset:0;background:rgba(10,10,10,.55);z-index:80;opacity:0;pointer-events:none;transition:opacity .2s}
+.overlay.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,94vw);background:var(--bg);z-index:90;display:none;flex-direction:column;box-shadow:var(--shadow)}
+.drawer.on{display:flex;animation:slidein .25s ease}@keyframes slidein{from{transform:translateX(40px);opacity:.4}to{transform:none;opacity:1}}
+.drawer header{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line)}
+.drawer .body{flex:1;overflow-y:auto;padding:16px 18px}
+.drawer footer{padding:16px 18px;border-top:1px solid var(--line)}
+.cart-item{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.cart-item img{width:64px;height:80px;object-fit:cover;border-radius:8px}
+.ship-progress{height:8px;background:var(--surface2);border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.ship-progress i{display:block;height:100%;background:var(--accent)}
+.modal{position:fixed;inset:0;z-index:95;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.on{display:flex}
+.modal .box{background:var(--bg);border-radius:18px;max-width:860px;width:100%;max-height:92vh;overflow-y:auto;padding:22px;position:relative;box-shadow:var(--shadow)}
+.modal .x{position:absolute;top:10px;right:10px;background:var(--surface2);border:0;border-radius:50%;width:40px;height:40px;font-size:1.05rem}
+.toast{position:fixed;left:50%;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:.7rem 1.1rem;border-radius:999px;font-weight:700;z-index:120;opacity:0;pointer-events:none;transition:all .25s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.crumbs{font-size:.85rem;color:var(--ink2);padding:18px 0 0}
+.crumbs a{text-decoration:none;font-weight:600;color:var(--ink)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.toolbar select{padding:.55rem .7rem;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-weight:600}
+.chip{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:.45rem .95rem;font-weight:700}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.note{font-size:.85rem;color:var(--ink2)}
+.prose p{color:var(--ink2);max-width:68ch}
+.prose p b,.prose p strong{color:var(--ink)}
+.search-results{display:grid;gap:6px;margin-top:14px}
+.search-results a{display:flex;gap:12px;align-items:center;text-decoration:none;padding:8px;border-radius:10px}
+.search-results a:hover{background:var(--surface2)}
+.search-results img{width:46px;height:56px;object-fit:cover;border-radius:6px}
+.empty{border:1.5px dashed var(--line);border-radius:var(--radius);padding:36px 22px;text-align:center;color:var(--ink2)}
+.carousel{position:relative}
+.car-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:none}
+.car-track::-webkit-scrollbar{display:none}
+.car-track .card{min-width:250px;scroll-snap-align:start}
+@media (max-width:520px){.car-track .card{min-width:200px}}
+.car-btn{position:absolute;top:38%;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow);z-index:3;font-size:1.1rem}
+.car-btn.prev{left:-8px}.car-btn.next{right:-8px}
+</style>
+<script src="imgdata1.js"></script>
+<script src="imgdata2.js"></script>
+<script src="imgdata3.js"></script>
+</head>
+<body>
+<div class="announce">Free U.S. shipping on orders over $150 <span>· Ships worldwide in 1–3 business days</span></div>
+<header class="site">
+  <div class="wrap header-in">
+    <button class="icon-btn burger" id="burger" aria-label="Open menu">☰</button>
+    <a class="logo" href="#/" aria-label="CHIEF. home"><img src="data:image/jpeg;base64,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t/rM/hivoygAooooAKKKKAPnD4zXsl18RbqGQIFs4YoYyMglSofnnrlz0xxiuCrY8V366p4s1W+jne4inupGikcnJj3fJweQAuAB2AArHoAKKKKACiiigAooooAKKKKACiiigAooooAsWVrNfX0Fpap5k9xIsUSZA3MxAAyeByRX2JXy18OLH+0fiFosHmeXsuBPu25z5YMmMe+zGe2c19S0AFFFFABRRRQAUUUUAc18Qb2Ow8A63NMHKtaNDhQPvSDYvUjjLDPtmvlivoT443U9v4DjiifalzeRxTDAO5drPjnp8yKePSvnugAooooAKKKKAOh8B2s15470OK2Te63scpGQPlRg7Hn0VSfwr6rr5z+Ctj9r+IUU/mbPsVvJPt2535Ajx7f6zP4Yr6MoAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAPJfj7feXoek6f5efPuHn8zd93Yu3GO+fM6/wCz78eG16b8dbvzfGdrbLceYlvZruiD5EbszE8diV2H1I2+1eZUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQB0nw+spL/AMfaJDCyBlu1myxP3YzvboDzhTj3xX1RXzt8ErKO68fedIzBrO0kmTaRgsSsfPthz6c4+lfRNABRRRQAV84fGa9kuviLdQyBAtnDFDGRkEqVD889cuemOMV9H18neMrr7d4z1m5Fz9oSS8l8uUSbwyBiFwfQKAB7YxQBiUUUUAFFFFABX0R8ErKS18A+dIylby7kmTaTkKAsfPvlD68Y+lfO9fU/w+so7DwDokMJcq1os2WI+9IN7dAOMsce2KAOlooooAK5f4j339nfD3Wp/L8zfbmDbuxjzCI8/hvzjvjFdRXmPx1u/K8GWtstx5b3F4u6ISYMiKrE8d1DbD6A7fagDwGiiigAooooAKKKKACiiigAooooAKKKKACiiigD2L4A2CmbWdReBtyrHBFMchcHLOo7E8Rk9xx68+1V538ErKS18A+dIylby7kmTaTkKAsfPvlD68Y+leiUAFFFFABVDWb7+y9Ev9Q8vzfslvJP5e7bu2qWxnBxnHpV+uO+Kl+2nfDrVGinSGWdVgXcRlw7AMoB6kpv6cgAntQB8yUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAej/A61guPHkksqbntrOSWI5I2sWVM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" alt="CHIEF. — Chief Great Taste Officer" /></a>
+    <nav class="main" id="mainnav"></nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="searchBtn" aria-label="Search">Search</button>
+      <button class="icon-btn" id="cartBtn" aria-label="Open bag">Bag <span class="cart-count" id="cartCount">0</span></button>
+    </div>
+  </div>
+</header>
+<main id="app"></main>
+<footer class="site">
+  <div class="wrap">
+    <div class="cols" id="footcols"></div>
+    <div class="fine">
+      <span>CHIEF. — Chief Great Taste Officer. Mockup redesign of thechiefbrand.com, built from the live catalog.</span>
+      <span><a href="https://thechiefbrand.com" target="_blank" rel="noopener" style="display:inline;padding:0">Visit the live store ↗</a></span>
+    </div>
+  </div>
+</footer>
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="cartDrawer" aria-label="Shopping bag">
+  <header><b style="font-size:1.05rem">Your Bag</b><button class="icon-btn" id="cartClose" aria-label="Close bag">✕</button></header>
+  <div class="body" id="cartBody"></div>
+  <footer id="cartFoot"></footer>
+</aside>
+<div class="modal" id="modal"><div class="box"><button class="x" id="modalX" aria-label="Close">✕</button><div id="modalBody"></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+const DATA = {"products":[{"h":"chief-army-shorts","t":"CHIEF. ARMY SHORTS","ty":"Shorts","pr":79.0,"cp":79.0,"sz":[["XS",1],["S",1],["M",1],["L",0],["XL",1],["2XL",1],["XXXL",0]],"n":1,"pre":0},{"h":"chief-army-rash","t":"CHIEF. ARMY RASH","ty":"Rashguard","pr":79.0,"cp":79.0,"sz":[["2XS",1],["XS",0],["S",1],["M",1],["L",0],["XL",1],["2XL",1],["XXXL",1]],"n":1,"pre":0},{"h":"pre-orderrash-chief-x-adcc-korea-collaboration","t":"[PRE-ORDER][RASH] CHIEF. x ADCC KOREA Collaboration","ty":"Rashguard","pr":79.0,"cp":79.0,"sz":[["2XS",1],["XS",1],["S",1],["M",1],["L",1],["XL",1],["2XL",1],["XXXL",1]],"n":1,"pre":1},{"h":"chief-x-adcc-korea-collaboration-rash","t":"[PRE-ORDER][SHORTS] CHIEF. x ADCC KOREA Collaboration","ty":"Shorts","pr":79.0,"cp":79.0,"sz":[["XS",1],["S",1],["M",1],["L",1],["XL",1],["2XL",1],["XXXL",0]],"n":1,"pre":1},{"h":"athlete-air-shorts-orange","t":"ATHLETE 'AIR' SHORTS ORANGE","ty":"Shorts","pr":79.0,"cp":79.0,"sz":[["XS",1],["S",1],["M",0],["L",1],["XL",0],["2XL",1],["XXXL",0]],"n":1,"pre":0},{"h":"athlete-orange","t":"ATHLETE ORANGE","ty":"Rashguard","pr":79.0,"cp":79.0,"sz":[["2XS",1],["XS",1],["S",1],["M",1],["L",0],["XL",0],["2XL",1],["XXXL",0]],"n":1,"pre":0},{"h":"pre-orderset-chief-x-adcc-korea-collaboration","t":"[PRE-ORDER][SET] CHIEF. x ADCC KOREA Collaboration","ty":"SET","pr":149.0,"cp":158.0,"sz":[["2XS",1],["XS",1],["S",1],["M",1],["L",1],["XL",1],["2XL",1],["3XL",1]],"n":1,"pre":1},{"h":"set-athlete-orange","t":"[SET] ATHLETE ORANGE","ty":"SET","pr":149.0,"cp":158.0,"sz":[["2XS",1],["XS",1],["S",1],["M",0],["L",0],["XL",0],["2XL",1],["3XL",0]],"n":1,"pre":0},{"h":"cgto-shorts-black","t":"CHIEF. SHORTS 1.0 -Black","ty":"Shorts","pr":50.0,"cp":50.0,"sz":[["XS",1],["S",1],["M",1],["L",1],["XL",1],["XXL",1],["XXXL",1]],"n":1,"pre":0},{"h":"chief-vietnam-1","t":"CHIEF. VIETNAM 'Air' SHORTS","ty":"Shorts","pr":79.0,"cp":79.0,"sz":[["XS",0],["S",1],["M",0],["L",1],["XL",0],["2XL",1],["XXXL",0]],"n":1,"pre":0},{"h":"chief-vietnam","t":"CHIEF. VIETNAM","ty":"Rashguard","pr":79.0,"cp":79.0,"sz":[["2XS",0],["XS",0],["S",1],["M",0],["L",0],["XL",0],["2XL",0],["XXXL",0]],"n":1,"pre":0},{"h":"pre-order-chief-x-made-in-xiaolin-t-shirt-black","t":"CHIEF. X MADE IN XIAOLIN T-SHIRT-BLACK","ty":"T-Shirts","pr":55.0,"cp":55.0,"sz":[["S",0],["M",0],["L",0],["XL",0],["2XL",0],["XXXL",0]],"n":1,"pre":0},{"h":"set-chief-army","t":"[SET] CHIEF. ARMY","ty":"SET","pr":149.0,"cp":158.0,"sz":[["2XS",1],["XS",0],["S",1],["M",1],["L",0],["XL",1],["2XL",1],["3XL",1]],"n":1,"pre":0},{"h":"chief-luxe-air-shorts-cream","t":"CHIEF. LUXE 'Air' SHORTS CREAM","ty":"Shorts","pr":79.0,"cp":79.0,"sz":[["XS",0],["S",0],["M",0],["L",0],["XL",1],["2XL",1],["XXXL",0]],"n":1,"pre":0},{"h":"set-chief-luxe-cream","t":"[SET] CHIEF. LUXE CREAM","ty":"SET","pr":149.0,"cp":158.0,"sz":[["2XS",0],["XS",0],["S",0],["M",0],["L",0],["XL",1],["2XL",1],["3XL",0]],"n":1,"pre":0},{"h":"chief-luxe-cream","t":"CHIEF. LUXE CREAM","ty":"Rashguard","pr":79.0,"cp":79.0,"sz":[["2XS",0],["XS",0],["S",0],["M",1],["L",0],["XL",1],["2XL",1],["XXXL",0]],"n":1,"pre":0},{"h":"pre-orderset-chief-vietnam","t":"[SET] CHIEF. VIETNAM","ty":"SET","pr":149.0,"cp":158.0,"sz":[["2XS",0],["XS",0],["S",1],["M",0],["L",0],["XL",0],["2XL",0],["3XL",0]],"n":1,"pre":0},{"h":"legacy-green-shorts","t":"LEGACY GREEN SHORTS","ty":"Shorts","pr":79.0,"cp":79.0,"sz":[["XS",1],["S",1],["M",1],["L",1],["XL",1],["2XL",1],["XXXL",0]],"n":1,"pre":0},{"h":"legacy-shorts-blue","t":"LEGACY NAVY SHORTS","ty":"Shorts","pr":79.0,"cp":79.0,"sz":[["XS",1],["S",1],["M",0],["L",0],["XL",1],["2XL",1],["XXXL",1]],"n":1,"pre":0},{"h":"mono-air-shorts-black","t":"MONO 'Air' SHORTS BLACK","ty":"Shorts","pr":79.0,"cp":79.0,"sz":[["XS",1],["S",1],["M",0],["L",1],["XL",1],["2XL",1],["XXXL",0]],"n":1,"pre":0},{"h":"artist-kims-t-shirts","t":"CHIEF. X ARTIST KIM IN T-SHIRT","ty":"T-Shirts","pr":59.0,"cp":59.0,"sz":[["One size",1]],"n":1,"pre":0},{"h":"chief-luxe-air-shorts-new-york","t":"CHIEF. LUXE 'Air' SHORTS NEW YORK","ty":"Shorts","pr":79.0,"cp":79.0,"sz":[["XS",1],["S",1],["M",0],["L",0],["XL",1],["2XL",1],["XXXL",0]],"n":1,"pre":0},{"h":"chief-luxe-new-york","t":"CHIEF. LUXE NEW YORK","ty":"Rashguard","pr":79.0,"cp":79.0,"sz":[["2XS",0],["XS",0],["S",1],["M",0],["L",0],["XL",1],["2XL",1],["XXXL",0]],"n":1,"pre":0},{"h":"chief-running-t-shirts","t":"CHIEF. RUNNING T-SHIRTS","ty":"T-Shirts","pr":79.0,"cp":79.0,"sz":[["S",0],["M",1],["L",1],["XL",1],["XXL",1],["XXXL",0]],"n":1,"pre":0},{"h":"chief-tape","t":"CHIEF. TAPE","ty":"tape","pr":10.0,"cp":10.0,"sz":[["Default Title",1]],"n":1,"pre":0},{"h":"chief-x-soho-cap","t":"CHIEF. X SOHO CAP","ty":"Cap","pr":45.0,"cp":45.0,"sz":[["Default Title",1]],"n":4,"pre":0,"desc":"CHIEF. SoHo Camp Cap \u2014 Navy Wear the city. Wear the story. The CHIEF. SoHo Camp Cap is more than a hat \u2014 it's a marker of where we've been and where we're headed. Clean, structured, and built for the streets that inspired it. A deep navy five-panel camp cap carries the CHIEF. SOHO wordmark at the front \u2014 minimal on the outside, but loaded with meaning. This is the cap you wear when you know exactly who you are and where you belong. Flip it over, and the inside tells the full story \u2014 a black interior tape running the full circumference printed with CHIEF GREAT TASTE OFFICER, a quiet detail for those who pay attention. Crafted from premium cotton twill with a structured silhouette and adjustable back strap, this cap sits clean on any head \u2014 one size, made to fit all. From the mats to SoHo and everywhere in between, the CHIEF. SoHo Camp Cap moves with you wherever great taste takes you. One size fits all. Limited edition. CHIEF. \u2014 Great Taste Officer, From the Mat to the Street.","specs":[]},{"h":"the-canvas-t-shirts","t":"CHIEF. X CANVAS T-SHIRT","ty":"T-Shirts","pr":55.0,"cp":55.0,"sz":[["S",1],["M",1],["L",1],["XL",1],["XXL",1]],"n":1,"pre":0},{"h":"great-taste-lips-t-shirts","t":"GREAT TASTE LIPS T-SHIRTS","ty":"T-Shirts","pr":55.0,"cp":55.0,"sz":[["S",0],["M",0],["L",0],["XL",1],["XXL",1]],"n":2,"pre":0,"desc":"CHIEF. Great Taste Lips Tee \u2014 Black Say it without saying a word. The CHIEF. Great Taste Lips Tee is for those who carry an opinion everywhere they go \u2014 and back it up every time they step on the mat. A washed black oversized silhouette keeps the front understated, with a subtle lips patch on the chest hinting at what's coming. Flip it around, and the back delivers the full statement: a bold, oversized lips graphic emblazoned with GREAT TASTE \u2014 loud, confident, and impossible to ignore. Because great taste isn't just about what you wear. It's how you move, how you roll, and how you carry yourself off the mat. Crafted from premium heavyweight cotton for a relaxed, drop-shoulder fit that feels as good as it looks \u2014 whether you're drilling, recovering, or just making an entrance. Wear it when you want to say everything without opening your mouth. Available in limited quantities \u2014 because great taste has always been rare. CHIEF. \u2014 Great Taste Officer, On and Off the Mat.","specs":[]},{"h":"pre-orderchief-italy","t":"CHIEF. ITALY","ty":"Rashguard","pr":79.0,"cp":79.0,"sz":[["2XS",1],["XS",1],["S",1],["M",1],["L",1],["XL",1],["2XL",1],["XXXL",0]],"n":1,"pre":0},{"h":"pre-orderset-chief-italy","t":"[SET] CHIEF. ITALY","ty":"SET","pr":149.0,"cp":158.0,"sz":[["2XS",1],["XS",1],["S",1],["M",1],["L",1],["XL",1],["2XL",0],["3XL",0]],"n":1,"pre":0},{"h":"pre-orderset-chief-spain","t":"[SET] CHIEF. SPAIN","ty":"SET","pr":149.0,"cp":158.0,"sz":[["2XS",0],["XS",0],["S",0],["M",0],["L",0],["XL",0],["2XL",0],["3XL",0]],"n":1,"pre":0},{"h":"pre-orderchief-spain","t":"CHIEF. SPAIN","ty":"Rashguard","pr":79.0,"cp":79.0,"sz":[["2XS",0],["XS",0],["S",0],["M",0],["L",1],["XL",0],["2XL",0],["XXXL",0]],"n":1,"pre":0},{"h":"pre-orderset-chief-germany","t":"[SET] CHIEF. GERMANY","ty":"SET","pr":149.0,"cp":158.0,"sz":[["2XS",1],["XS",1],["S",1],["M",0],["L",1],["XL",1],["2XL",0],["3XL",0]],"n":1,"pre":0},{"h":"pre-orderchief-germany","t":"CHIEF. GERMANY","ty":"Rashguard","pr":79.0,"cp":79.0,"sz":[["2XS",1],["XS",1],["S",1],["M",1],["L",0],["XL",1],["2XL",0],["XXXL",0]],"n":1,"pre":0},{"h":"pre-orderset-chief-canada","t":"[PRE-ORDER][SET] CHIEF. CANADA","ty":"SET","pr":149.0,"cp":158.0,"sz":[["2XS",0],["XS",0],["S",0],["M",0],["L",0],["XL",0],["2XL",0],["3XL",0]],"n":1,"pre":1},{"h":"pre-orderchief-canada","t":"[PRE-ORDER]CHIEF. CANADA","ty":"Rashguard","pr":79.0,"cp":79.0,"sz":[["2XS",0],["XS",0],["S",0],["M",0],["L",0],["XL",0],["2XL",0],["XXXL",0]],"n":1,"pre":1},{"h":"pre-orderset-chief-portugal","t":"[PRE-ORDER][SET] CHIEF. PORTUGAL","ty":"SET","pr":149.0,"cp":158.0,"sz":[["2XS",0],["XS",0],["S",0],["M",0],["L",0],["XL",0],["2XL",0],["3XL",0]],"n":1,"pre":1},{"h":"pre-orderchief-portugal","t":"[PRE-ORDER]CHIEF. PORTUGAL","ty":"Rashguard","pr":79.0,"cp":79.0,"sz":[["2XS",0],["XS",0],["S",0],["M",0],["L",0],["XL",0],["2XL",0],["XXXL",0]],"n":1,"pre":1},{"h":"pre-orderchief-england","t":"CHIEF. ENGLAND","ty":"Rashguard","pr":79.0,"cp":79.0,"sz":[["YXL",0],["2XS",1],["XS",0],["S",0],["M",1],["L",0],["XL",0],["2XL",0],["XXXL",0]],"n":1,"pre":0},{"h":"pre-orderset-chief-england","t":"[SET] CHIEF. ENGLAND","ty":"SET","pr":149.0,"cp":158.0,"sz":[["2XS",1],["XS",0],["S",0],["M",0],["L",0],["XL",0],["2XL",0],["3XL",0]],"n":1,"pre":0},{"h":"pre-orderchief-france","t":"CHIEF. FRANCE","ty":"Rashguard","pr":79.0,"cp":79.0,"sz":[["2XS",1],["XS",0],["S",0],["M",0],["L",0],["XL",0],["2XL",1],["XXXL",0]],"n":1,"pre":0},{"h":"pre-orderset-chief-france","t":"[SET] CHIEF. FRANCE","ty":"SET","pr":149.0,"cp":158.0,"sz":[["2XS",1],["XS",0],["S",0],["M",0],["L",0],["XL",0],["2XL",1],["3XL",0]],"n":1,"pre":0},{"h":"pre-orderchief-argentina","t":"CHIEF. ARGENTINA","ty":"Rashguard","pr":79.0,"cp":79.0,"sz":[["2XS",0],["XS",0],["S",0],["M",0],["L",1],["XL",0],["2XL",0],["XXXL",0]],"n":1,"pre":0},{"h":"pre-orderset-chief-argentina","t":"[PRE-ORDER][SET] CHIEF. ARGENTINA","ty":"SET","pr":149.0,"cp":158.0,"sz":[["2XS",0],["XS",0],["S",0],["M",0],["L",0],["XL",0],["2XL",0],["3XL",0]],"n":1,"pre":1},{"h":"pre-orderchief-usa","t":"CHIEF. USA","ty":"Rashguard","pr":79.0,"cp":79.0,"sz":[["2XS",1],["XS",1],["S",1],["M",1],["L",1],["XL",1],["2XL",1],["XXXL",1]],"n":1,"pre":0},{"h":"pre-orderchief-usa-air-shorts","t":"CHIEF. USA 'Air' SHORTS","ty":"Shorts","pr":79.0,"cp":79.0,"sz":[["XS",1],["S",1],["M",1],["L",1],["XL",1],["2XL",1],["XXXL",1]],"n":1,"pre":0},{"h":"pre-orderset-chief-usa","t":"[SET] CHIEF. USA","ty":"SET","pr":149.0,"cp":158.0,"sz":[["2XS",1],["XS",1],["S",1],["M",1],["L",1],["XL",1],["2XL",1],["3XL",1]],"n":4,"pre":0,"desc":"CHIEF. USA Edition \u2014 Carry the Stars. Our CHIEF. USA Edition provides you The American Spirit. Our kit embodies the pride of the USA through its classic palette of navy, red, and white. The bold \"USA\" lettering across the chest and sleeve stands as a declaration of grit, ambition, and unshakable confidence \u2014 the same spirit that pushes a fighter through every round. Just like Jiu-Jitsu, it represents the relentless pursuit of greatness: disciplined, driven, and built to compete. Every detail reflects the heart of a nation built on hustle. Wear it, and carry that hustle into every roll. Made from CreamAir\u2122, our Italian performance fabric, the USA Set feels light, smooth, and dynamic. It adapts to movement with ease while keeping its form under pressure. Our USA Edition Shorts are built for performance, made for every discipline, and designed for athletes who train with purpose. Every detail serves function \u2013 lightweight comfort, full mobility, and effortless adaptability. Made from CreamAir\u2122, our Italian-engineered performance fabric developed under the \"Air Thin\" philosophy, these sh","specs":["82% Polyamide / 18% Elastane","Weight: ~190 g/m\u00b2","4-way stretch for unrestricted mobility","Quick-dry, moisture-wicking structure","Matte, anti-pilling finish for long-lasting form"]},{"h":"set-chief-mexico","t":"[SET] CHIEF. MEXICO","ty":"SET","pr":149.0,"cp":158.0,"sz":[["2XS",1],["XS",1],["S",1],["M",0],["L",0],["XL",0],["2XL",1],["3XL",0]],"n":1,"pre":0},{"h":"chief-mexico-air-shorts","t":"CHIEF. WHITE 'Air' SHORTS","ty":"Shorts","pr":79.0,"cp":79.0,"sz":[["XS",1],["S",1],["M",0],["L",1],["XL",1],["2XL",1],["XXXL",0]],"n":1,"pre":0},{"h":"chief-mexico","t":"CHIEF. MEXICO","ty":"Rashguard","pr":79.0,"cp":79.0,"sz":[["2XS",1],["XS",1],["S",1],["M",0],["L",0],["XL",0],["2XL",1],["XXXL",0]],"n":1,"pre":0},{"h":"set-chief-luxe-new-york","t":"[SET]CHIEF. LUXE NEW YORK","ty":"SET","pr":149.0,"cp":158.0,"sz":[["2XS",0],["XS",0],["S",1],["M",0],["L",0],["XL",1],["2XL",1],["3XL",0]],"n":1,"pre":0},{"h":"lgfg-t-shirts","t":"LGFG T-SHIRTS","ty":"T-Shirts","pr":55.0,"cp":55.0,"sz":[["S",0],["M",1],["L",0],["XL",1],["2XL",1],["XXXL",1]],"n":1,"pre":0},{"h":"chief-luxe-air-shorts-purple","t":"CHIEF. LUXE 'Air' SHORTS PURPLE","ty":"Shorts","pr":79.0,"cp":79.0,"sz":[["XS",1],["S",1],["M",0],["L",1],["XL",1],["2XL",1],["XXXL",1]],"n":1,"pre":0},{"h":"set-chief-luxe-purple","t":"[SET] CHIEF. LUXE PURPLE","ty":"SET","pr":149.0,"cp":158.0,"sz":[["2XS",1],["XS",1],["S",1],["M",0],["L",1],["XL",1],["2XL",1],["3XL",1]],"n":1,"pre":0},{"h":"chief-luxe-purple","t":"CHIEF. LUXE PURPLE","ty":"Rashguard","pr":79.0,"cp":79.0,"sz":[["2XS",1],["XS",1],["S",1],["M",1],["L",1],["XL",1],["2XL",1],["XXXL",1]],"n":1,"pre":0},{"h":"set-mono-blue","t":"[SET] MONO BLUE","ty":"SET","pr":149.0,"cp":158.0,"sz":[["2XS",1],["XS",1],["S",1],["M",0],["L",1],["XL",1],["2XL",1],["3XL",1]],"n":1,"pre":0},{"h":"mono-air-shorts-blue","t":"MONO 'Air' SHORTS BLUE","ty":"Shorts","pr":79.0,"cp":79.0,"sz":[["XS",1],["S",1],["M",0],["L",1],["XL",1],["2XL",1],["XXXL",1]],"n":1,"pre":0},{"h":"mono-edition-green-\uc0ac\ubcf8","t":"MONO BLUE","ty":"Rashguard","pr":79.0,"cp":79.0,"sz":[["2XS",1],["XS",1],["S",1],["M",1],["L",1],["XL",1],["2XL",1],["XXXL",1]],"n":1,"pre":0},{"h":"bjj-finger-tape-purple","t":"JIU JITSU FINGER TAPE - BLUE","ty":"Finger Tape","pr":10.0,"cp":10.0,"sz":[["Default Title",1]],"n":1,"pre":0},{"h":"kids-set-chief-korea","t":"[KIDS-SET] CHIEF. KOREA","ty":"SET","pr":90.0,"cp":100.0,"sz":[["YXS",0],["YM",1],["YXL",1]],"n":4,"pre":0,"desc":"Our CHIEF. Korea Edition provides you K-Spirit. *This Set is for Kids only* Our rash guard embodies the spirit of Korea through its bold palette of blue, red, and white. A powerful brushstroke design across the shoulders symbolizes strength, resilience, and balance \u2014 the harmony of yin and yang. Just like Jiu-Jitsu, it represents the union of mind, body, and discipline. Every detail reflects the beauty of controlled power and deep focus. Wear it, and carry the spirit of harmony into every roll. Made from CreamAir\u2122, our Italian performance fabric, the Korea Rashguard feels light, smooth, and dynamic. It adapts to movement with ease while keeping its form under pressure. Our Korea Edition Shorts are built for performance, made for every discipline, and designed for athletes who train with purpose. Every detail serves function \u2013 lightweight comfort, full mobility, and effortless adaptability. Made from CreamAir\u2122, our Italian-engineered performance fabric developed under the \"Air Thin\" philosophy, these shorts balance strength and lightness. The fabric feels cool and breathable, with a b","specs":["82% Polyamide / 18% Elastane","Weight: ~190 g/m\u00b2","4-way stretch for unrestricted mobility","Quick-dry, moisture-wicking structure","Matte, anti-pilling finish for long-lasting form"]},{"h":"set-chief-luxe-\uc0ac\ubcf8","t":"[KIDS-SET] CHIEF. LUXE","ty":"SET","pr":90.0,"cp":100.0,"sz":[["YM",0],["YXL",1]],"n":1,"pre":0},{"h":"chief-key-chain","t":"CHIEF. KEY CHAIN","ty":"Key Chain","pr":15.0,"cp":15.0,"sz":[["White",1],["Blue",1],["Purple",1],["Brown",1],["Black",1]],"n":1,"pre":0},{"h":"mono-edition-black","t":"MONO BLACK","ty":"Rashguard","pr":79.0,"cp":79.0,"sz":[["2XS",1],["XS",0],["S",1],["M",1],["L",0],["XL",1],["2XL",1],["XXXL",0]],"n":4,"pre":0,"desc":"CHIEF. Mono Black Rashguard \u2014 Black Less is more. When you're on the mat, your game speaks for itself. The CHIEF. Mono Black Rashguard is built for those who don't need to shout. Clean, dark, and deliberately minimal \u2014 this is the rashguard for the practitioner who lets every roll do the talking. A pure black performance silhouette with a subtle satin-like finish catches the light just enough to turn heads without trying. The centered CHIEF. wordmark at the chest keeps the front sharp and focused, while the signature red CHIEF. tab at the hem adds the only color this piece needs \u2014 a quiet reminder that great taste runs through every detail. No graphics. No noise. Just form, function, and intention. Made from CreamAir\u2122, our Italian performance fabric, the Mono Black Rashguard feels light, smooth, and dynamic. It moves with every scramble, holds its shape under pressure, and keeps you cool when the intensity rises. For the days when you want nothing between you and your A-game. This is the one you reach for when it's time to get serious. CHIEF. Mono Black \u2014 The Quietest Statement on th","specs":["82% Polyamide / 18% Elastane","Weight: ~190 g/m\u00b2","4-way stretch for unrestricted mobility","Quick-dry, moisture-wicking structure","Matte, anti-pilling finish for long-lasting form"]},{"h":"setmono-black","t":"[SET] MONO BLACK","ty":"SET","pr":149.0,"cp":158.0,"sz":[["2XS",1],["XS",0],["S",1],["M",0],["L",0],["XL",1],["2XL",1],["3XL",1]],"n":1,"pre":0},{"h":"set-chief-coffee","t":"[SET] CHIEF. GREAT TASTE COFFEE","ty":"SET","pr":149.0,"cp":158.0,"sz":[["2XS",0],["XS",1],["S",0],["M",0],["L",0],["XL",0],["2XL",0],["3XL",0]],"n":1,"pre":0},{"h":"chief-coffee","t":"CHIEF. COFFEE RASH","ty":"Rashguard","pr":79.0,"cp":79.0,"sz":[["2XS",0],["XS",1],["S",1],["M",0],["L",0],["XL",0],["2XL",0],["XXXL",0]],"n":1,"pre":0},{"h":"chief-coffee-shorts","t":"CHIEF. COFFEE 'Air' SHORTS","ty":"Shorts","pr":79.0,"cp":79.0,"sz":[["XS",1],["S",0],["M",0],["L",0],["XL",0],["2XL",0],["XXXL",0]],"n":1,"pre":0},{"h":"setchief-korea-\uc0ac\ubcf8","t":"[SET] CHIEF. LUXE GREY","ty":"SET","pr":149.0,"cp":158.0,"sz":[["2XS",1],["XS",1],["S",1],["M",1],["L",1],["XL",1],["2XL",1],["3XL",1]],"n":1,"pre":0},{"h":"chief-korea-air-shorts-\uc0ac\ubcf8","t":"CHIEF. LUXE GREY 'Air' SHORTS","ty":"Shorts","pr":79.0,"cp":79.0,"sz":[["XS",1],["S",1],["M",1],["L",1],["XL",1],["2XL",1],["XXXL",1]],"n":1,"pre":0},{"h":"chief-luxe","t":"CHIEF. LUXE GREY","ty":"Rashguard","pr":79.0,"cp":79.0,"sz":[["2XS",1],["XS",1],["S",1],["M",1],["L",1],["XL",1],["2XL",1],["XXXL",1]],"n":1,"pre":0},{"h":"chief-mono-t-shirts","t":"CHIEF. MONO T-SHIRTS","ty":"T-Shirts","pr":55.0,"cp":55.0,"sz":[["XS",1],["S",1],["M",1],["L",1],["XL",1],["2XL",1],["XXXL",1]],"n":1,"pre":0},{"h":"chief-korea-1","t":"CHIEF. KOREA","ty":"Rashguard","pr":79.0,"cp":79.0,"sz":[["2XS",0],["XS",1],["S",1],["M",1],["L",0],["XL",0],["2XL",0],["XXXL",0]],"n":1,"pre":0},{"h":"setchief-korea","t":"[SET] CHIEF. KOREA","ty":"SET","pr":149.0,"cp":158.0,"sz":[["2XS",0],["XS",1],["S",1],["M",0],["L",0],["XL",0],["2XL",0],["3XL",0]],"n":1,"pre":0},{"h":"setchief-brazil","t":"[SET] CHIEF. BRAZIL","ty":"SET","pr":149.0,"cp":158.0,"sz":[["2XS",1],["XS",1],["S",0],["M",0],["L",0],["XL",1],["2XL",1],["3XL",0]],"n":1,"pre":0},{"h":"setathlete-purple","t":"[SET] ATHLETE PURPLE","ty":"SET","pr":149.0,"cp":158.0,"sz":[["2XS",0],["XS",1],["S",0],["M",0],["L",0],["XL",0],["2XL",0],["3XL",1]],"n":1,"pre":0},{"h":"setathlete-brown","t":"[SET] ATHLETE BROWN","ty":"SET","pr":149.0,"cp":158.0,"sz":[["2XS",1],["XS",1],["S",1],["M",1],["L",0],["XL",1],["2XL",0],["3XL",1]],"n":1,"pre":0},{"h":"setathlete-blue","t":"[SET] ATHLETE BLUE","ty":"SET","pr":149.0,"cp":158.0,"sz":[["2XS",0],["XS",0],["S",1],["M",0],["L",0],["XL",1],["2XL",1],["3XL",0]],"n":1,"pre":0},{"h":"setmono-green","t":"[SET] MONO GREEN","ty":"SET","pr":149.0,"cp":158.0,"sz":[["2XS",1],["XS",1],["S",1],["M",1],["L",1],["XL",1],["2XL",1],["3XL",1]],"n":1,"pre":0},{"h":"setmono-pink","t":"[SET] MONO PINK","ty":"SET","pr":149.0,"cp":158.0,"sz":[["2XS",0],["XS",0],["S",0],["M",0],["L",1],["XL",0],["2XL",0],["3XL",0]],"n":1,"pre":0},{"h":"setathlete-white","t":"[SET] ATHLETE WHITE","ty":"SET","pr":149.0,"cp":158.0,"sz":[["2XS",0],["XS",0],["S",1],["M",0],["L",1],["XL",1],["2XL",1],["3XL",0]],"n":1,"pre":0},{"h":"setathlete-black","t":"[SET] ATHLETE BLACK","ty":"SET","pr":149.0,"cp":158.0,"sz":[["2XS",0],["XS",0],["S",0],["M",0],["L",0],["XL",0],["2XL",0],["3XL",1]],"n":1,"pre":0},{"h":"chief-korea-shorts","t":"CHIEF. KOREA 'Air' SHORTS","ty":"Shorts","pr":80.0,"cp":80.0,"sz":[["XS",1],["S",1],["M",0],["L",1],["XL",1],["2XL",1],["XXXL",0]],"n":1,"pre":0},{"h":"kids-setathlete-black","t":"[KIDS-SET] ATHLETE BLACK","ty":"Rashguard","pr":90.0,"cp":100.0,"sz":[["YXS",0],["YM",1],["YXL",1]],"n":1,"pre":0},{"h":"kids-setathlete-white","t":"[KIDS-SET] ATHLETE WHITE","ty":"Rashguard","pr":90.0,"cp":100.0,"sz":[["YXS",0],["YM",1],["YXL",1]],"n":1,"pre":0},{"h":"kids-setchief-mono-pink","t":"[KIDS-SET] MONO PINK","ty":"Rashguard","pr":90.0,"cp":100.0,"sz":[["YXS",0],["YM",0],["YXL",1]],"n":1,"pre":0},{"h":"kids-setchief-mono-green","t":"[KIDS-SET] MONO GREEN","ty":"Rashguard","pr":90.0,"cp":100.0,"sz":[["YXS",0],["YM",1],["YXL",1]],"n":1,"pre":0},{"h":"xiaolin","t":"[PRE-ORDER] CHIEF. X MADE IN XIAOLIN T-SHIRT","ty":"T-Shirts","pr":55.0,"cp":55.0,"sz":[["S",1],["M",1],["L",1],["XL",1],["2XL",1],["XXXL",1]],"n":1,"pre":1},{"h":"athlete-shorts-brown","t":"ATHLETE 'Air' SHORTS BROWN","ty":"Shorts","pr":79.0,"cp":79.0,"sz":[["XS",1],["S",1],["M",1],["L",0],["XL",1],["2XL",1],["XXXL",1]],"n":1,"pre":0},{"h":"athlete-brown","t":"ATHLETE BROWN","ty":"Rashguard","pr":79.0,"cp":79.0,"sz":[["2XS",1],["XS",1],["S",1],["M",1],["L",0],["XL",1],["2XL",0],["XXXL",1]],"n":1,"pre":0},{"h":"athlete-shorts-purple","t":"ATHLETE 'Air' SHORTS PURPLE","ty":"Shorts","pr":79.0,"cp":79.0,"sz":[["XS",1],["S",0],["M",0],["L",1],["XL",0],["2XL",1],["XXXL",0]],"n":1,"pre":0},{"h":"athlete-purple","t":"ATHLETE PURPLE","ty":"Rashguard","pr":79.0,"cp":79.0,"sz":[["2XS",0],["XS",1],["S",1],["M",0],["L",0],["XL",0],["2XL",0],["XXXL",1]],"n":1,"pre":0},{"h":"athlete-shorts-blue","t":"ATHLETE 'Air' SHORTS BLUE","ty":"Shorts","pr":79.0,"cp":79.0,"sz":[["XS",0],["S",1],["M",0],["L",1],["XL",1],["2XL",1],["XXXL",0]],"n":4,"pre":0,"desc":"Our Athlete Edition Shorts are built for performance, made for every discipline, and designed for athletes who train with purpose. Every detail serves function \u2013 lightweight comfort, full mobility, and effortless adaptability. Made from CreamAir\u2122, our Italian-engineered performance fabric developed under the \"Air Thin\" philosophy, these shorts balance strength and lightness. The fabric feels cool and breathable, with a barely-there touch that stays responsive through every drill, roll, or rep.","specs":["82% Polyamide / 18% Elastane","Weight: ~190 g/m\u00b2","4-way stretch for unrestricted mobility","Quick-dry, moisture-wicking structure","Matte, anti-pilling finish for long-lasting form"]},{"h":"athlete-blue","t":"ATHLETE BLUE","ty":"Rashguard","pr":79.0,"cp":79.0,"sz":[["2XS",0],["XS",1],["S",1],["M",0],["L",0],["XL",1],["2XL",1],["XXXL",0]],"n":1,"pre":0},{"h":"mono-shorts-pink","t":"MONO 'Air' SHORTS PINK","ty":"Shorts","pr":79.0,"cp":79.0,"sz":[["XS",0],["S",1],["M",0],["L",1],["XL",0],["2XL",1],["XXXL",0]],"n":1,"pre":0},{"h":"mono-edition-pink","t":"MONO PINK","ty":"Rashguard","pr":79.0,"cp":79.0,"sz":[["2XS",0],["XS",1],["S",0],["M",1],["L",1],["XL",0],["2XL",0],["XXXL",0]],"n":1,"pre":0},{"h":"athlete-shorts-black","t":"ATHLETE 'Air' SHORTS BLACK","ty":"Shorts","pr":79.0,"cp":79.0,"sz":[["XS",0],["S",1],["M",0],["L",0],["XL",0],["2XL",0],["XXXL",0]],"n":1,"pre":0},{"h":"athlete-shorts-white","t":"ATHLETE 'Air' SHORTS WHITE","ty":"Shorts","pr":79.0,"cp":79.0,"sz":[["XS",1],["S",1],["M",0],["L",1],["XL",1],["2XL",1],["XXXL",0]],"n":1,"pre":0},{"h":"mono-shorts-green","t":"MONO 'Air' SHORTS GREEN","ty":"Shorts","pr":79.0,"cp":79.0,"sz":[["XS",1],["S",1],["M",1],["L",1],["XL",1],["2XL",1],["XXXL",1]],"n":1,"pre":0},{"h":"athlete-black","t":"ATHLETE BLACK","ty":"Rashguard","pr":79.0,"cp":79.0,"sz":[["2XS",1],["XS",0],["S",0],["M",0],["L",0],["XL",0],["2XL",0],["XXXL",1]],"n":1,"pre":0},{"h":"athlete-white","t":"ATHLETE WHITE","ty":"Rashguard","pr":79.0,"cp":79.0,"sz":[["2XS",0],["XS",0],["S",1],["M",0],["L",1],["XL",1],["2XL",1],["XXXL",0]],"n":1,"pre":0},{"h":"mono-edition-green","t":"MONO GREEN","ty":"Rashguard","pr":79.0,"cp":79.0,"sz":[["2XS",1],["XS",1],["S",1],["M",1],["L",1],["XL",1],["2XL",1],["XXXL",1]],"n":1,"pre":0},{"h":"great-taste-coffee-chief-thermo-cup-combo","t":"GREAT TASTE COFFEE+CHIEF. THERMO CUP COMBO","ty":"Coffee","pr":48.0,"cp":48.0,"sz":[["Default Title",1]],"n":1,"pre":0},{"h":"chief-thermo-cup","t":"CHIEF. THERMO CUP","ty":"CUP","pr":25.0,"cp":25.0,"sz":[["Default Title",1]],"n":1,"pre":0},{"h":"great-taste-coffee-t-shirts","t":"GREAT TASTE COFFEE T-SHIRTS","ty":"T-Shirts","pr":55.0,"cp":55.0,"sz":[["S",0],["M",0],["L",0],["XL",0],["XXL",1]],"n":1,"pre":0},{"h":"chief-brazil-shorts","t":"CHIEF. BRAZIL 'Air' SHORTS","ty":"Shorts","pr":79.0,"cp":79.0,"sz":[["XS",1],["S",0],["M",1],["L",1],["XL",1],["2XL",1],["XXXL",0]],"n":1,"pre":0},{"h":"chief-brazil","t":"CHIEF. BRAZIL","ty":"Rashguard","pr":79.0,"cp":79.0,"sz":[["YM",1],["YXL",0],["2XS",1],["XS",1],["S",0],["M",0],["L",0],["XL",1],["2XL",1],["3XL",0]],"n":1,"pre":0},{"h":"great-taste-coffee","t":"GREAT TASTE COFFEE","ty":"Coffee","pr":25.0,"cp":25.0,"sz":[["Default Title",1]],"n":4,"pre":0,"desc":"This is Great Taste Coffee, made for those who want real flavor without the fuss. We blended Vietnam Arabica and Ethiopia Arabica to give you something smooth, rich, and just the right amount of bold. It's the kind of coffee that feels like a treat but fits easily into your day. Whether you're getting ready to train, heading out the door, or just need a quick break, it's ready when you are. No machines, no mess \u2013 just great coffee that keeps up with you. Product Information: \u2022 Blend: 50% Vietnam Arabica + 50% Ethiopia Arabica \u2022 Taste Notes: Chocolate \u00b7 Caramel \u00b7 Fruity \u2022 Flavor Profile: Bold body, bright acidity, smooth finish \u2022 Format: 10 tea-style brew packs per box \u2022 Serving Style: Pre-measured and portable \u2013 no grinder, scale, or machine needed How to Use: \u2022 Step 1: Place one brew pack in a cup. \u2022 Step 2: Add 200\u2013250ml of hot water. \u2022 Step 3: Steep for 8\u201310 minutes, remove the bag, and enjoy. Cold Brew Option: Steep overnight in cold water and refrigerate for a clean, refreshing taste.","specs":[]},{"h":"chief-pen","t":"CHIEF. PEN","ty":"PEN","pr":10.0,"cp":10.0,"sz":[["Default Title",1]],"n":1,"pre":0},{"h":"chief-diamond-taste-canvas","t":"CHIEF. \u201cDiamond Taste\u201d Canvas","ty":"Canvas","pr":130.0,"cp":130.0,"sz":[["Default Title",1]],"n":1,"pre":0},{"h":"chief-safety-first-moto-x-bike-headgear","t":"CHIEF. \"SAFETY FIRST\" MOTO X BIKE HEADGEAR","ty":"Helmet","pr":90.0,"cp":90.0,"sz":[["L",1],["XL",1]],"n":1,"pre":0},{"h":"chief-nogi-traveler-pack","t":"CHIEF. NOGI TRAVELER PACK","ty":"Bag","pr":55.0,"cp":55.0,"sz":[["Default Title",1]],"n":1,"pre":0},{"h":"cgto-patch","t":"CGTO. PATCH","ty":"Patch","pr":10.0,"cp":10.0,"sz":[["Default Title",1]],"n":1,"pre":0},{"h":"chief-travel-pack","t":"CHIEF. DRY BAG","ty":"Bag","pr":40.0,"cp":40.0,"sz":[["Default Title",1]],"n":1,"pre":0},{"h":"chief-quick-dry-towel","t":"CHIEF. QUICK DRY TOWEL","ty":"Towel","pr":20.0,"cp":20.0,"sz":[["Default Title",1]],"n":1,"pre":0},{"h":"cgto-cap-black","t":"CGTO. CAP-BLACK","ty":"Cap","pr":45.0,"cp":45.0,"sz":[["Black",1]],"n":1,"pre":0},{"h":"cgto-cap","t":"CGTO. CAP","ty":"Cap","pr":45.0,"cp":45.0,"sz":[["Default Title",1]],"n":1,"pre":0},{"h":"cgto-stickers","t":"CGTO. STICKERS","ty":"Sticker","pr":4.0,"cp":4.0,"sz":[["Default Title",1]],"n":1,"pre":0},{"h":"cgto-tumbler","t":"GREAT TASTE TUMBLER","ty":"Bottle","pr":45.0,"cp":45.0,"sz":[["Navy",1],["Green",1],["Pink",1]],"n":1,"pre":0}],"colls":{"all-products":["chief-luxe","athlete-white","athlete-blue","athlete-purple","athlete-brown","athlete-black","mono-edition-black","mono-edition-green","mono-edition-pink","chief-korea-1","chief-brazil","chief-coffee","setchief-korea-\uc0ac\ubcf8","setathlete-white","setathlete-blue","setathlete-brown","setathlete-purple","setathlete-black","setmono-black","setchief-korea","setmono-green","setmono-pink","setchief-brazil","set-chief-coffee","chief-korea-air-shorts-\uc0ac\ubcf8","athlete-shorts-black","athlete-shorts-blue","athlete-shorts-brown","athlete-shorts-purple","athlete-shorts-white","mono-shorts-green","mono-shorts-pink","chief-brazil-shorts","chief-coffee-shorts","chief-korea-shorts","cgto-cap-black","cgto-patch","cgto-stickers","chief-safety-first-moto-x-bike-headgear","chief-key-chain","cgto-cap","chief-mono-t-shirts","chief-nogi-traveler-pack","chief-travel-pack","chief-pen","chief-quick-dry-towel","cgto-shorts-black","chief-thermo-cup","chief-diamond-taste-canvas","great-taste-coffee","great-taste-coffee-t-shirts","great-taste-coffee-chief-thermo-cup-combo","cgto-tumbler","kids-setathlete-black","kids-set-chief-korea","set-chief-luxe-\uc0ac\ubcf8","kids-setchief-mono-green","kids-setathlete-white","kids-setchief-mono-pink","mono-edition-green-\uc0ac\ubcf8","set-mono-blue","chief-luxe-purple","chief-luxe-air-shorts-purple","set-chief-luxe-purple","lgfg-t-shirts","set-chief-luxe-new-york","chief-mexico","chief-mexico-air-shorts","set-chief-mexico","pre-orderset-chief-usa","pre-orderchief-usa-air-shorts","pre-orderchief-usa","pre-orderset-chief-argentina","pre-orderchief-argentina","pre-orderset-chief-france","pre-orderchief-france","pre-orderchief-germany","pre-orderset-chief-germany","pre-orderset-chief-england","pre-orderchief-england","pre-orderchief-canada","pre-orderset-chief-canada","pre-orderchief-portugal","pre-orderset-chief-portugal","pre-orderchief-spain","pre-orderset-chief-spain","pre-orderset-chief-italy","pre-orderchief-italy","great-taste-lips-t-shirts","the-canvas-t-shirts","chief-x-soho-cap","chief-tape","chief-running-t-shirts","chief-luxe-new-york","chief-luxe-air-shorts-new-york","artist-kims-t-shirts","legacy-shorts-blue","legacy-green-shorts","pre-orderset-chief-vietnam","chief-luxe-cream","chief-luxe-air-shorts-cream","set-chief-luxe-cream","set-chief-army","chief-vietnam","chief-vietnam-1","set-athlete-orange","pre-orderset-chief-x-adcc-korea-collaboration","athlete-orange","athlete-air-shorts-orange","chief-x-adcc-korea-collaboration-rash","pre-orderrash-chief-x-adcc-korea-collaboration","chief-army-rash","chief-army-shorts"],"gift-card":[],"special-rash":["chief-army-rash","pre-orderrash-chief-x-adcc-korea-collaboration","chief-coffee"],"coffee-apparel":["great-taste-coffee-t-shirts","chief-coffee","chief-coffee-shorts","set-chief-coffee"],"se-special-edition":["chief-army-shorts","chief-x-adcc-korea-collaboration-rash","set-chief-army","set-chief-coffee"],"soho":["the-canvas-t-shirts","chief-x-soho-cap","artist-kims-t-shirts"],"lifestyle":["lgfg-t-shirts","great-taste-lips-t-shirts","the-canvas-t-shirts","chief-mono-t-shirts","chief-running-t-shirts","artist-kims-t-shirts","xiaolin","cgto-cap","cgto-cap-black","chief-x-soho-cap","pre-order-chief-x-made-in-xiaolin-t-shirt-black"],"accessories":["bjj-finger-tape-purple","chief-tape","cgto-tumbler","chief-diamond-taste-canvas","chief-quick-dry-towel","chief-pen","chief-travel-pack","chief-nogi-traveler-pack","chief-key-chain","chief-safety-first-moto-x-bike-headgear","cgto-stickers","cgto-patch"],"women":["setchief-korea-\uc0ac\ubcf8","setmono-black","setathlete-black","setathlete-white","setmono-pink","setmono-green","setathlete-blue","setathlete-brown","setathlete-purple","setchief-brazil","setchief-korea","set-chief-coffee","set-mono-blue","set-chief-luxe-purple","set-chief-luxe-new-york","set-chief-mexico","pre-orderset-chief-usa","pre-orderset-chief-argentina","pre-orderset-chief-france","pre-orderset-chief-germany","pre-orderset-chief-england","pre-orderset-chief-canada","pre-orderset-chief-portugal","pre-orderset-chief-spain","pre-orderset-chief-italy","athlete-white","athlete-blue","athlete-purple","athlete-brown","athlete-black","chief-luxe","mono-edition-green-\uc0ac\ubcf8","mono-edition-green","mono-edition-pink","mono-edition-black","chief-brazil","chief-korea-1","chief-coffee","chief-luxe-purple","chief-mexico","pre-orderchief-usa","pre-orderchief-canada","pre-orderchief-portugal","pre-orderchief-spain","pre-orderchief-italy","chief-luxe-new-york","pre-orderchief-argentina","pre-orderchief-france","pre-orderchief-germany","pre-orderchief-england","athlete-shorts-white","athlete-shorts-blue","athlete-shorts-purple","athlete-shorts-brown","athlete-shorts-black","chief-korea-air-shorts-\uc0ac\ubcf8","mono-air-shorts-blue","chief-korea-shorts","chief-brazil-shorts","chief-coffee-shorts","mono-shorts-green","mono-shorts-pink","chief-luxe-air-shorts-purple","chief-mexico-air-shorts","pre-orderchief-usa-air-shorts","chief-luxe-air-shorts-new-york","legacy-shorts-blue","legacy-green-shorts","pre-orderset-chief-vietnam","chief-luxe-cream","chief-luxe-air-shorts-cream","set-chief-luxe-cream","set-chief-army","chief-vietnam","chief-vietnam-1","set-athlete-orange","pre-orderset-chief-x-adcc-korea-collaboration","athlete-orange","athlete-air-shorts-orange","chief-x-adcc-korea-collaboration-rash","pre-orderrash-chief-x-adcc-korea-collaboration","chief-army-rash","chief-army-shorts"],"men":["setchief-korea-\uc0ac\ubcf8","setathlete-white","setathlete-blue","setathlete-purple","setathlete-brown","setathlete-black","setmono-green","setmono-pink","set-mono-blue","setmono-black","set-chief-coffee","setchief-korea","set-chief-luxe-purple","set-chief-luxe-new-york","set-chief-mexico","pre-orderset-chief-usa","pre-orderset-chief-argentina","pre-orderset-chief-france","setchief-brazil","pre-orderset-chief-england","pre-orderset-chief-canada","pre-orderset-chief-portugal","pre-orderset-chief-spain","pre-orderset-chief-italy","chief-luxe-purple","chief-luxe","athlete-white","athlete-blue","athlete-purple","pre-orderset-chief-germany","pre-orderchief-england","pre-orderchief-canada","pre-orderchief-portugal","pre-orderchief-spain","pre-orderchief-italy","chief-luxe-new-york","athlete-brown","athlete-black","mono-edition-green-\uc0ac\ubcf8","mono-edition-green","mono-edition-pink","mono-edition-black","chief-korea-1","chief-brazil","chief-mexico","pre-orderchief-usa","pre-orderchief-argentina","pre-orderchief-france","pre-orderchief-germany","chief-coffee","chief-korea-air-shorts-\uc0ac\ubcf8","athlete-shorts-white","athlete-shorts-blue","athlete-shorts-purple","athlete-shorts-brown","athlete-shorts-black","mono-air-shorts-blue","mono-shorts-green","mono-shorts-pink","chief-coffee-shorts","chief-korea-shorts","chief-brazil-shorts","chief-luxe-air-shorts-purple","chief-mexico-air-shorts","pre-orderchief-usa-air-shorts","chief-luxe-air-shorts-new-york","legacy-shorts-blue","legacy-green-shorts","great-taste-coffee-t-shirts","chief-mono-t-shirts","cgto-shorts-black","cgto-cap-black","cgto-cap","lgfg-t-shirts","great-taste-lips-t-shirts","the-canvas-t-shirts","chief-x-soho-cap","chief-running-t-shirts","artist-kims-t-shirts","pre-orderset-chief-vietnam","chief-luxe-cream","chief-luxe-air-shorts-cream","set-chief-luxe-cream","set-chief-army","chief-vietnam","chief-vietnam-1","set-athlete-orange","pre-orderset-chief-x-adcc-korea-collaboration","athlete-orange","athlete-air-shorts-orange","chief-x-adcc-korea-collaboration-rash","pre-orderrash-chief-x-adcc-korea-collaboration","chief-army-rash","chief-army-shorts"],"wc":["pre-orderset-chief-vietnam","setchief-korea","set-chief-mexico","pre-orderset-chief-usa","chief-korea-1","pre-orderchief-spain","pre-orderchief-england","pre-orderset-chief-germany","pre-orderchief-germany","pre-orderset-chief-france","pre-orderchief-argentina","pre-orderchief-usa","chief-mexico","pre-orderset-chief-x-adcc-korea-collaboration","chief-vietnam","pre-orderchief-italy","pre-orderset-chief-italy","pre-orderset-chief-spain","pre-orderset-chief-portugal","pre-orderchief-portugal","pre-orderset-chief-canada","pre-orderchief-canada","pre-orderset-chief-england","pre-orderchief-france","pre-orderset-chief-argentina","pre-orderchief-usa-air-shorts","chief-mexico-air-shorts","kids-set-chief-korea","chief-korea-shorts","chief-brazil-shorts","chief-brazil","setchief-brazil"],"athlete":["athlete-white","athlete-blue","athlete-purple","athlete-brown","athlete-black","athlete-shorts-white","athlete-shorts-blue","athlete-shorts-purple","athlete-shorts-brown","athlete-shorts-black","setathlete-white","setathlete-blue","setathlete-purple","setathlete-brown","setathlete-black","set-athlete-orange","athlete-orange","athlete-air-shorts-orange"],"mono":["mono-edition-green-\uc0ac\ubcf8","mono-edition-green","mono-edition-pink","mono-edition-black","mono-air-shorts-blue","mono-shorts-green","mono-shorts-pink","set-mono-blue","setmono-pink","setmono-green","setmono-black","mono-air-shorts-black","legacy-shorts-blue"],"luxe-editions":["chief-luxe-cream","chief-luxe-new-york","chief-luxe-purple","chief-luxe","chief-luxe-air-shorts-cream","chief-luxe-air-shorts-new-york","chief-luxe-air-shorts-purple","chief-korea-air-shorts-\uc0ac\ubcf8","set-chief-luxe-cream","set-chief-luxe-new-york","set-chief-luxe-purple","setchief-korea-\uc0ac\ubcf8"],"set":["setathlete-white","setathlete-blue","setathlete-purple","setathlete-brown","setathlete-black","set-athlete-orange","set-chief-luxe-new-york","set-chief-luxe-purple","setchief-korea-\uc0ac\ubcf8","set-chief-luxe-cream","setmono-green","setmono-pink","set-mono-blue","setmono-black","setchief-korea","setchief-brazil","pre-orderset-chief-usa","pre-orderset-chief-vietnam","set-chief-mexico","pre-orderset-chief-argentina","pre-orderset-chief-france","pre-orderset-chief-germany","pre-orderset-chief-england","pre-orderset-chief-canada","pre-orderset-chief-portugal","pre-orderset-chief-spain","pre-orderset-chief-italy","set-chief-coffee","set-chief-army","pre-orderset-chief-x-adcc-korea-collaboration"],"kids":["kids-setchief-mono-green","set-chief-luxe-\uc0ac\ubcf8","kids-setathlete-black","kids-set-chief-korea","kids-setchief-mono-pink","kids-setathlete-white"],"t-shirts":["lgfg-t-shirts","great-taste-lips-t-shirts","the-canvas-t-shirts","chief-mono-t-shirts","chief-running-t-shirts","artist-kims-t-shirts","xiaolin","pre-order-chief-x-made-in-xiaolin-t-shirt-black"],"shorts":["athlete-shorts-white","athlete-shorts-blue","athlete-shorts-purple","athlete-shorts-brown","athlete-shorts-black","chief-luxe-air-shorts-purple","chief-korea-air-shorts-\uc0ac\ubcf8","chief-korea-shorts","chief-brazil-shorts","mono-air-shorts-blue","mono-shorts-pink","mono-shorts-green","mono-air-shorts-black","chief-coffee-shorts","cgto-shorts-black","chief-mexico-air-shorts","pre-orderchief-usa-air-shorts","chief-luxe-air-shorts-new-york","legacy-shorts-blue","legacy-green-shorts","chief-luxe-air-shorts-cream","chief-vietnam-1","athlete-air-shorts-orange","chief-x-adcc-korea-collaboration-rash","chief-army-shorts"],"coffee":["great-taste-coffee","chief-thermo-cup","great-taste-coffee-chief-thermo-cup-combo","great-taste-coffee-t-shirts","great-taste-lips-t-shirts","the-canvas-t-shirts","chief-running-t-shirts","artist-kims-t-shirts"],"chief-nogi":["athlete-white","athlete-blue","athlete-purple","athlete-brown","athlete-black","chief-luxe-purple","chief-luxe","chief-korea-1","chief-brazil","mono-edition-pink","mono-edition-green","chief-coffee","mono-edition-black","mono-edition-green-\uc0ac\ubcf8","chief-mexico","pre-orderchief-usa","pre-orderchief-argentina","pre-orderchief-france","pre-orderchief-germany","pre-orderchief-england","pre-orderchief-canada","pre-orderchief-portugal","pre-orderchief-spain","pre-orderchief-italy","chief-luxe-new-york","chief-luxe-cream","chief-vietnam","athlete-orange","pre-orderrash-chief-x-adcc-korea-collaboration","chief-army-rash"],"original":["cgto-shorts-black","chief-safety-first-moto-x-bike-headgear","chief-diamond-taste-canvas","chief-pen","great-taste-coffee","great-taste-coffee-t-shirts","mono-edition-green","athlete-white","athlete-black","mono-edition-pink","athlete-blue","athlete-purple","athlete-brown","chief-korea-1","chief-luxe","chief-coffee","mono-edition-black","mono-edition-green-\uc0ac\ubcf8","chief-luxe-purple","chief-mexico","pre-orderchief-usa","pre-orderchief-argentina","pre-orderchief-france","pre-orderchief-germany","pre-orderchief-england","pre-orderchief-canada","pre-orderchief-portugal","pre-orderchief-spain","pre-orderchief-italy","great-taste-lips-t-shirts","the-canvas-t-shirts","chief-running-t-shirts","chief-luxe-new-york","artist-kims-t-shirts","chief-luxe-cream","chief-vietnam","athlete-orange","athlete-air-shorts-orange","pre-orderrash-chief-x-adcc-korea-collaboration","chief-army-rash"],"collab":["pre-order-chief-x-made-in-xiaolin-t-shirt-black","lgfg-t-shirts","chief-mono-t-shirts","xiaolin"]},"examples":["pre-orderset-chief-usa","mono-edition-black","athlete-shorts-blue","kids-set-chief-korea","great-taste-lips-t-shirts","great-taste-coffee","chief-x-soho-cap"]};
+const P = {}; DATA.products.forEach(p=>P[p.h]=p);
+const EX = {}; DATA.examples.forEach(h=>EX[h]=1);
+const money = n => "$" + n.toFixed(2);
+const img = (h,i) => (window.IMGP||{})[h + "--" + (i||0) + ".jpg"] || ("assets/img/" + h + "--" + (i||0) + ".jpg");
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+function availCount(p){return p.sz.filter(s=>s[1]).length}
+function lowStock(p){const a=p.sz.filter(s=>s[1]); return a.length>0 && a.length<=3}
+function typeExample(ty){
+  const map={"SET":"pre-orderset-chief-usa","Rashguard":"mono-edition-black","Shorts":"athlete-shorts-blue","T-Shirts":"great-taste-lips-t-shirts","Coffee":"great-taste-coffee","Cap":"chief-x-soho-cap"};
+  return map[ty]||null;
+}
+function kindOf(p){
+  if(/KIDS/.test(p.t)) return "kids-set-chief-korea";
+  return typeExample(p.ty);
+}
+/* ---------- cart (in-memory demo) ---------- */
+let cart = [];
+function cartTotal(){return cart.reduce((s,c)=>s+c.p*c.q,0)}
+function cartQty(){return cart.reduce((s,c)=>s+c.q,0)}
+function addToCart(h,size){
+  const p=P[h]; if(!p) return;
+  const ex=cart.find(c=>c.h===h&&c.s===size);
+  if(ex) ex.q++; else cart.push({h:h,s:size,p:p.pr,q:1});
+  renderCart(); toast("Added to bag — " + p.t + (size? " · " + size : ""));
+}
+function renderCart(){
+  document.getElementById("cartCount").textContent = cartQty();
+  const body=document.getElementById("cartBody"), foot=document.getElementById("cartFoot");
+  if(!cart.length){
+    body.innerHTML='<div class="empty"><b>Your bag is empty.</b><br/>Sets ship free in the U.S. over $150.<br/><br/><a class="btn accent" href="#/collection/set" onclick="closeCart()">Shop sets</a></div>';
+    foot.innerHTML=""; return;
+  }
+  body.innerHTML = cart.map((c,i)=>{
+    const p=P[c.h];
+    return '<div class="cart-item"><img src="'+img(c.h,0)+'" alt=""/><div style="flex:1"><b style="font-size:.9rem">'+esc(p.t)+'</b><div class="note">Size: '+esc(c.s||"—")+' · '+money(c.p)+'</div><div style="margin-top:6px;display:flex;gap:6px;align-items:center"><button class="chip" onclick="chQty('+i+',-1)">−</button><b>'+c.q+'</b><button class="chip" onclick="chQty('+i+',1)">+</button><button class="chip" onclick="rmItem('+i+')">Remove</button></div></div><b>'+money(c.p*c.q)+'</b></div>';
+  }).join("");
+  const tot=cartTotal(), left=Math.max(0,150-tot), pct=Math.min(100,tot/150*100);
+  foot.innerHTML = (left>0
+    ? '<div class="note">You are <b style="color:var(--ink)">'+money(left)+'</b> away from free U.S. shipping.</div>'
+    : '<div class="note" style="color:var(--ok);font-weight:700">Free U.S. shipping unlocked.</div>')
+    + '<div class="ship-progress"><i style="width:'+pct+'%"></i></div>'
+    + '<div style="display:flex;justify-content:space-between;font-weight:800;margin:10px 0"><span>Subtotal</span><span>'+money(tot)+'</span></div>'
+    + '<button class="btn accent block" onclick="toast(\'Mockup demo — checkout lives on the real Shopify store.\')">Checkout</button>'
+    + '<div class="note" style="margin-top:8px;text-align:center">Secure checkout · Major cards &amp; PayPal · Ships in 1–3 business days</div>';
+}
+function chQty(i,d){cart[i].q+=d; if(cart[i].q<1) cart.splice(i,1); renderCart()}
+function rmItem(i){cart.splice(i,1); renderCart()}
+function openCart(){document.getElementById("cartDrawer").classList.add("on");document.getElementById("overlay").classList.add("on")}
+function closeCart(){document.getElementById("cartDrawer").classList.remove("on");document.getElementById("overlay").classList.remove("on")}
+let toastTimer=null;
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("on");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("on"),2600)}
+/* ---------- shared bits ---------- */
+function priceHTML(p){
+  let s='<span class="price">';
+  if(p.cp && p.cp>p.pr){s+='<span class="was">'+money(p.cp)+'</span>'}
+  s+=money(p.pr);
+  if(p.cp && p.cp>p.pr){s+='<span class="off">Save '+Math.round((1-p.pr/p.cp)*100)+'%</span>'}
+  return s+'</span>';
+}
+function stockNote(p){
+  const a=availCount(p);
+  if(a===0) return '<span class="stock-note out">Sold out — join the notify list</span>';
+  if(a<=3) return '<span class="stock-note low">Only a few sizes left</span>';
+  return '<span class="stock-note">'+a+' sizes in stock</span>';
+}
+function cardHTML(p){
+  const ex = EX[p.h];
+  const href = ex ? '#/product/'+p.h : 'javascript:void(0)';
+  const click = ex ? '' : ' onclick="quickView(\''+p.h+'\')"';
+  let badge='';
+  if(p.pre) badge='<span class="badge">Pre-order</span>';
+  else if(p.cp&&p.cp>p.pr) badge='<span class="badge dark">Sale</span>';
+  if(availCount(p)===0) badge='<span class="badge soldb">Sold out</span>';
+  return '<a class="card" href="'+href+'"'+click+'><div class="thumb"><img loading="lazy" src="'+img(p.h,0)+'" alt="'+esc(p.t)+'"/>'+badge+'</div><div class="meta"><span class="ty">'+esc(p.ty)+'</span><span class="t">'+esc(p.t)+'</span>'+priceHTML(p)+stockNote(p)+'</div></a>';
+}
+function gridHTML(list){return '<div class="grid">'+list.map(cardHTML).join("")+'</div>'}
+function notifyFormHTML(label){
+  return '<form onsubmit="return notifySubmit(event)"><div class="field"><label>'+esc(label||"Email for restock alerts")+'</label><div style="display:flex;gap:8px"><input type="email" required placeholder="you@email.com" aria-label="Email address"/><button class="btn accent" type="submit">Notify me</button></div></div><div class="note" style="margin-top:6px">One email when it is back. No spam.</div></form>';
+}
+function notifySubmit(e){e.preventDefault();e.target.innerHTML='<p style="font-weight:700;color:var(--ok)">You are on the list. We will email you the moment it restocks.</p>';return false}
+/* size charts (real data from thechiefbrand.com size pages) */
+const RASH_ROWS=[["2XS","4'7\" – 4'10\"","88 – 108","140 – 149","40 – 49"],["XS","4'10\" – 5'5\"","110 – 130","150 – 165","50 – 59"],["S","5'5\" – 5'7\"","132 – 152","160 – 172","60 – 69"],["M","5'8\" – 5'9\"","154 – 174","170 – 180","70 – 79"],["L","5'10\" – 6'0\"","176 – 186","175 – 182","80 – 89"],["XL","5'11\" – 6'2\"","188 – 218","180 – 190","90 – 99"],["2XL","6'0\" – 6'4\"","220 – 240","185 – 195","100 – 109"],["3XL","6'1\" – 6'5\"","240+","185 – 195+","110+"]];
+const TEE_ROWS=[["XS","4'9\" – 5'4\"","88 – 111","150 – 165","40 – 50"],["S","5'3\" – 5'6\"","112 – 133","160 – 170","51 – 60"],["M","5'5\" – 5'8\"","134 – 155","165 – 175","61 – 70"],["L","5'7\" – 5'9\"","156 – 175","170 – 180","71 – 79"],["XL","5'9\"+","176 – 197","180+","80 – 89"],["2XL","6'1\"+","198 – 219","185+","90 – 99"],["3XL","6'1\"+","220 – 242","185+","100 – 110"]];
+const KIDS_ROWS=[["YXS","95 – 120","13 – 22","2 – 3"],["YS","105 – 130","18 – 27","3 – 5"],["YM","110 – 135","20 – 35","5 – 7"],["YL","115 – 145","25 – 38","7 – 9"],["YXL","125 – 155","30 – 43","9 – 12"]];
+function hwTable(rows){
+  return '<div class="chart-scroll"><table class="chart"><tr><th>Size</th><th>Height (in)</th><th>Weight (lbs)</th><th>Height (cm)</th><th>Weight (kg)</th></tr>'
+    + rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+r[4]+'</td></tr>').join("") + '</table></div>';
+}
+function measureTable(cols, rows){
+  return '<div class="chart-scroll"><table class="chart"><tr><th></th>'+cols.map(c=>'<th>'+c+'</th>').join("")+'</tr>'
+    + rows.map(r=>'<tr><td>'+r[0]+'</td>'+r.slice(1).map(v=>'<td>'+v+'</td>').join("")+'</tr>').join("")+'</table></div>';
+}
+function finderHTML(kind){
+  const id = 'f_'+kind+'_'+Math.random().toString(36).slice(2,7);
+  return '<div class="finder"><b style="font-size:1.02rem">Find your size — no DM needed</b><p class="note" style="margin:4px 0 12px">Enter height and weight. CHIEF. sizing follows international standards; weight gives the best accuracy.</p>'
+  + '<div class="row"><div class="field"><label>Height (cm)</label><input type="number" min="80" max="220" placeholder="175" id="'+id+'h"/></div>'
+  + '<div class="field"><label>Weight (kg)</label><input type="number" min="10" max="160" placeholder="75" id="'+id+'w"/></div>'
+  + '<button class="btn accent" onclick="runFinder(\''+id+'\',\''+kind+'\')">Find my size</button></div>'
+  + '<div class="result" id="'+id+'r"></div></div>';
+}
+function rangeHit(range, v){
+  const parts = range.replace('+','').split('–').map(s=>parseFloat(s));
+  if(parts.length===1) return v>=parts[0];
+  return v>=parts[0] && v<=parts[1];
+}
+function runFinder(id, kind){
+  const h=parseFloat(document.getElementById(id+'h').value), w=parseFloat(document.getElementById(id+'w').value);
+  const out=document.getElementById(id+'r');
+  if(!h||!w){out.textContent="Enter both height and weight.";return}
+  const rows = kind==='kids'?KIDS_ROWS:(kind==='tee'?TEE_ROWS:RASH_ROWS);
+  let found=null;
+  if(kind==='kids'){
+    found = rows.find(r=>rangeHit(r[1],h)&&rangeHit(r[2],w)) || rows.find(r=>rangeHit(r[2],w)) || rows.find(r=>rangeHit(r[1],h));
+    out.innerHTML = found ? 'Your size: <span style="color:var(--accent)">'+found[0]+'</span> — for kids, CHIEF. suggests sizing up 1–2 sizes for comfort and longer wear.' : 'Outside the kids chart — kids over 10 may fit Adult XS.';
+    return;
+  }
+  found = rows.find(r=>rangeHit(r[4],w));
+  const byH = rows.find(r=>rangeHit(r[3],h));
+  if(found){
+    out.innerHTML='Your size: <span style="color:var(--accent)">'+found[0]+'</span> (by weight'+(byH&&byH[0]!==found[0]?' · height suggests '+byH[0]+' — between sizes? Size down for a tailored fit, up for relaxed':'')+').';
+  } else out.textContent = w<40 ? "Below the chart — try 2XS." : "Above the chart — 3XL is the largest size.";
+}
+/* quick view for products without a full example page */
+function quickView(h){
+  const p=P[h]; if(!p) return;
+  const mb=document.getElementById("modalBody");
+  let sel = p.sz.find(s=>s[1]);
+  window._qv={h:h,size:sel?sel[0]:null};
+  mb.innerHTML = '<div class="two" style="align-items:start"><div><div class="gal-main"><img src="'+img(h,0)+'" alt="'+esc(p.t)+'"/></div></div>'
+  + '<div><span class="kick">'+esc(p.ty)+'</span><h2 style="font-size:1.5rem;font-weight:900;text-transform:uppercase;margin:6px 0">'+esc(p.t)+'</h2>'
+  + priceHTML(p) + '<div style="margin:8px 0">'+stockNote(p)+'</div>'
+  + '<div class="field"><label>Size</label><div class="size-row">'
+  + p.sz.map(s=> s[0]==='Default Title' ? '' : '<button class="size-pill'+(s[1]?'':' out')+(window._qv.size===s[0]?' on':'')+'" '+(s[1]?'onclick="qvSize(this,\''+s[0].replace(/'/g,"")+'\')"':'disabled title="Sold out"')+'>'+esc(s[0])+'</button>').join("")
+  + '</div></div>'
+  + (availCount(p)===0 ? notifyFormHTML("This one is sold out — get the restock email") : '<button class="btn accent block" onclick="addToCart(window._qv.h,window._qv.size);closeModal()">Add to bag — '+money(p.pr)+'</button>')
+  + '<p class="note" style="margin-top:12px">Free U.S. shipping over $150 · Ships in 1–3 business days · Secure checkout</p>'
+  + (kindOf(p)&&kindOf(p)!==h ? '<p style="margin-top:10px"><a class="link-arrow" href="#/product/'+kindOf(p)+'" onclick="closeModal()">See the full '+esc(p.ty)+' product page →</a></p>' : '')
+  + '</div></div>';
+  document.getElementById("modal").classList.add("on");
+}
+function qvSize(btn,size){window._qv.size=size;btn.parentElement.querySelectorAll(".size-pill").forEach(b=>b.classList.remove("on"));btn.classList.add("on")}
+function closeModal(){document.getElementById("modal").classList.remove("on")}
+/* search */
+function openSearch(){
+  const mb=document.getElementById("modalBody");
+  mb.innerHTML='<h2 style="font-weight:900;text-transform:uppercase">Search the catalog</h2><div class="field" style="margin-top:12px"><input id="searchInput" type="search" placeholder="Try “Mono”, “USA”, “coffee”, “kids”…" oninput="runSearch(this.value)"/></div><div class="search-results" id="searchResults"></div>';
+  document.getElementById("modal").classList.add("on");
+  setTimeout(()=>{const i=document.getElementById("searchInput"); if(i) i.focus()},50);
+  runSearch("");
+}
+function runSearch(q){
+  q=q.trim().toLowerCase();
+  const list = DATA.products.filter(p=>!q || (p.t+" "+p.ty).toLowerCase().indexOf(q)>-1).slice(0,14);
+  document.getElementById("searchResults").innerHTML = list.length
+    ? list.map(p=>'<a href="'+(EX[p.h]?'#/product/'+p.h:'javascript:void(0)')+'" '+(EX[p.h]?'onclick="closeModal()"':'onclick="quickView(\''+p.h+'\')"')+'><img src="'+img(p.h,0)+'" alt=""/><span style="flex:1"><b>'+esc(p.t)+'</b><br/><span class="note">'+esc(p.ty)+'</span></span>'+priceHTML(p)+'</a>').join("")
+    : '<p class="note">No matches. Try a collection name like Mono, Luxe or Athlete.</p>';
+}
+/* ---------- views ---------- */
+const app = document.getElementById("app");
+const COLL_META = {
+  "set":{t:"Sets",d:"Rashguard + Air shorts, matched. Every set is $149 — $9 less than buying the pieces separately."},
+  "chief-nogi":{t:"No-Gi",d:"The full no-gi range: sets, rashguards and Air shorts built on CreamAIR™."},
+  "original":{t:"Original",d:"The core CHIEF. lines — Mono, Luxe and Athlete. Where the brand started."},
+  "collab":{t:"Collaborations",d:"Limited runs built with gyms, artists and partners. 50+ collaboration projects and counting."},
+  "coffee":{t:"Great Taste Coffee",d:"Great Taste Coffee and the gear around it. Simple. Easy. Great tasting."},
+  "coffee-apparel":{t:"Coffee Apparel",d:"The Great Taste Coffee apparel line."},
+  "shorts":{t:"Air Shorts",d:"CreamAIR™ Air shorts — lightweight, 4-way stretch, built for every discipline."},
+  "t-shirts":{t:"T-Shirts",d:"95% cotton / 5% spandex tees with a slightly muscle-shaped fit."},
+  "kids":{t:"Kids",d:"Kids no-gi sets, $90. Sized YXS–YXL — see the kids size chart before you order."},
+  "luxe-editions":{t:"Luxe Editions",d:"For elegance. The Luxe line — Cream, Grey, Purple and New York."},
+  "mono":{t:"Mono",d:"For minimalism. The Mono line — Black, Blue, Green and Pink."},
+  "athlete":{t:"Athlete",d:"For performance. The Athlete line — clean colors, full CreamAIR™ kit."},
+  "wc":{t:"Nation Editions",d:"The World Cup legacy editions — USA, Korea, Brazil, Italy, France and more. Carry your colors."},
+  "men":{t:"Men",d:"The full men's range."},
+  "women":{t:"Women",d:"Women's sizes run 2XS–S on rashguards and sets, with 2XS and XS the most common."},
+  "accessories":{t:"Accessories",d:"Caps, tape, towel, dry bag, key chain and more."},
+  "lifestyle":{t:"Lifestyle",d:"Off the mats — canvas, cup, pen and everyday pieces."},
+  "soho":{t:"Canvas SoHo New York",d:"The SoHo pop-up edition, made with The Canvas NYC."},
+  "se-special-edition":{t:"Special Editions",d:"Special edition drops."},
+  "special-rash":{t:"Special Rashguards",d:"Special edition rashguards."},
+  "gift-card":{t:"Gift Card",d:"Gift cards live on the live store."},
+  "all-products":{t:"All Products",d:"Everything in the catalog — core gear first, coffee and lifestyle after."}
+};
+const NAV = [["Sets","#/collection/set"],["Rashguards","#/collection/rashguards"],["Shorts","#/collection/shorts"],["Kids","#/collection/kids"],["T-Shirts","#/collection/t-shirts"],["Coffee","#/collection/coffee"],["Accessories","#/collection/accessories"],["Lifestyle","#/collection/lifestyle"],["About","#/page/our-stories"],["Size Guide","#/page/all-size-chart"]];
+document.getElementById("mainnav").innerHTML = NAV.map(n=>'<a href="'+n[1]+'">'+n[0]+'</a>').join("");
+document.getElementById("footcols").innerHTML =
+  '<div><h4>Shop</h4>'+[["Sets","set"],["Rashguards","rashguards"],["Shorts","shorts"],["Kids","kids"],["T-Shirts","t-shirts"],["Nation Editions","wc"],["Mono","mono"],["Luxe","luxe-editions"],["Athlete","athlete"],["All products","all-products"]].map(x=>'<a href="#/collection/'+x[1]+'">'+x[0]+'</a>').join("")+'</div>'
+  +'<div><h4>More</h4>'+[["Collaborations","collab"],["Original","original"],["No-Gi","chief-nogi"],["SoHo New York","soho"],["Coffee apparel","coffee-apparel"],["Accessories","accessories"],["Lifestyle","lifestyle"],["Gift card","gift-card"]].map(x=>'<a href="#/collection/'+x[1]+'">'+x[0]+'</a>').join("")+'</div>'
+  +'<div><h4>Help</h4>'+[["FAQ","faq"],["All size charts","all-size-chart"],["Rashguard size chart","size"],["Shorts size chart","adult-size-chart-shorts"],["T-shirt size chart","adult-size-chart-t"],["Kids size chart","kids-size-chart-nogi"],["Contact &amp; collabs","contact"],["Coming soon","coming-soon"]].map(x=>'<a href="#/page/'+x[1]+'">'+x[0]+'</a>').join("")+'</div>'
+  +'<div><h4>CHIEF.</h4><a href="#/page/our-stories">Our story</a><a href="#/fixed">What this redesign fixes</a><a href="mailto:info@thechiefbrand.com">info@thechiefbrand.com</a><a href="https://www.instagram.com/chiefgreattasteofficer/" target="_blank" rel="noopener">Instagram @chiefgreattasteofficer ↗</a><a href="https://thechiefbrand.com" target="_blank" rel="noopener">thechiefbrand.com ↗</a></div>';
+function byType(ty){return DATA.products.filter(p=>p.ty===ty)}
+function collProducts(handle){
+  if(handle==="rashguards") return byType("Rashguard");
+  const hs = DATA.colls[handle]||[];
+  let list = hs.map(h=>P[h]).filter(Boolean);
+  /* core gear first in All Products */
+  if(handle==="all-products"){
+    const rank = {"SET":0,"Rashguard":1,"Shorts":2,"T-Shirts":3,"Cap":4,"Coffee":9};
+    list = list.slice().sort((a,b)=>((rank[a.ty]!==undefined?rank[a.ty]:5)-(rank[b.ty]!==undefined?rank[b.ty]:5)));
+  }
+  return list;
+}
+function heroSlides(){
+  const picks=[["set-chief-army","2026 CHIEF. ARMY","New arrival — the Army set in CreamAIR™."],["pre-orderset-chief-usa","2026 CHIEF. USA","Carry the Stars. Navy, red and white."],["mono-edition-green-사본","CHIEF. MONO BLUE","For minimalism. Look good."]];
+  return picks.filter(s=>P[s[0]]);
+}
+let heroIdx=0, heroTimer=null;
+function viewHome(){
+  const slides=heroSlides();
+  const best = (DATA.colls["set"]||[]).map(h=>P[h]).filter(Boolean).slice(0,10);
+  const athlete = (DATA.colls["athlete"]||[]).map(h=>P[h]).filter(p=>p&&p.ty==="Shorts").slice(0,4);
+  const kids = (DATA.colls["kids"]||[]).map(h=>P[h]).filter(Boolean);
+  const tiles=[["set","Sets","$149 matched kits"],["mono","Mono","For minimalism"],["luxe-editions","Luxe","For elegance"],["athlete","Athlete","For performance"],["wc","Nation Editions","Carry your colors"],["kids","Kids","Sets at $90"]];
+  app.innerHTML =
+  '<div class="hero"><div class="hero-track" id="heroTrack">'
+  + slides.map((s,i)=>'<div class="hero-slide'+(i===0?' on':'')+'"><div class="hero-copy"><span class="kick">New arrival</span><h1>'+s[1]+'</h1><p>'+s[2]+'</p><div><a class="btn light" href="#/product/'+(EX[s[0]]?s[0]:kindOf(P[s[0]]))+'">Shop now</a> <a class="btn ghost" style="color:#fff;border-color:#fff" href="#/collection/set">All sets</a></div></div><div class="hero-img"><img src="'+img(s[0],0)+'" alt="'+esc(P[s[0]].t)+'"/></div></div>').join("")
+  + '</div><button class="hero-arrow prev" onclick="heroMove(-1)" aria-label="Previous slide">‹</button><button class="hero-arrow next" onclick="heroMove(1)" aria-label="Next slide">›</button><div class="hero-nav">'
+  + slides.map((s,i)=>'<button class="hero-dot'+(i===0?' on':'')+'" onclick="heroGo('+i+')" aria-label="Slide '+(i+1)+'"></button>').join("") + '</div></div>'
+  + '<section><div class="wrap two"><div><span class="kick">Chief Great Taste Officer</span><h2 class="big" style="margin:10px 0">CHIEF. is short for Chief Great Taste Officer.</h2><p class="lede">Premium no-gi jiu-jitsu gear designed in Seoul, built on Italian CreamAIR™ fabric. No dragons, no skulls — clean design, serious performance, gear that looks as good off the mats as on them. Put it on and you carry the title too: everyone in CHIEF. is a Chief Great Taste Officer.</p><p style="margin-top:16px"><a class="btn" href="#/page/our-stories">Our story</a> <a class="btn ghost" href="#/collection/original">Shop the originals</a></p></div><div><img src="'+img("setmono-black",0)+'" alt="CHIEF. Mono Black set"/></div></div></section>'
+  + '<section style="padding-top:0"><div class="wrap"><div class="sec-head"><div><h2>Best sellers — the sets</h2><p>Every set in the line, shown once. $149 a set — rashguard and Air shorts matched, $9 less than separate.</p></div><a class="link-arrow" href="#/collection/set">All sets →</a></div>'
+  + '<div class="carousel"><button class="car-btn prev" onclick="carScroll(this,-1)" aria-label="Scroll left">‹</button><div class="car-track">'+best.map(cardHTML).join("")+'</div><button class="car-btn next" onclick="carScroll(this,1)" aria-label="Scroll right">›</button></div></div></section>'
+  + '<section class="band"><div class="wrap two"><div><img src="'+img("mono-edition-black",0)+'" alt="CreamAIR fabric — Mono Black rashguard"/></div><div><span class="kick">Why CreamAIR™</span><h2 class="big" style="margin:10px 0">Italian fabric. Thousands of tiny pores. Barely-there feel.</h2><p class="lede">CHIEF. hunted down its fabric in Italy: an exclusive performance material that is airy but strong, cool on the skin, and keeps its form under pressure — developed under the “Air Thin” philosophy.</p><ul class="spec-list"><li>82% Polyamide / 18% Elastane, ~190 g/m²</li><li>4-way stretch for unrestricted mobility</li><li>Quick-dry, moisture-wicking structure</li><li>Matte, anti-pilling finish for long-lasting form</li></ul><p style="margin-top:16px"><a class="btn" href="#/product/mono-edition-black">Feel it — Mono Black rashguard</a></p></div></div></section>'
+  + '<section><div class="wrap"><div class="sec-head"><div><h2>Shop by line</h2></div></div><div class="tiles">'
+  + tiles.map(t=>{const c=collProducts(t[0])[0]; return '<a class="tile" href="#/collection/'+t[0]+'"><img loading="lazy" src="'+(c?img(c.h,0):"")+'" alt="'+t[1]+'"/><small>'+t[2]+'</small><span>'+t[1]+'</span></a>'}).join("")
+  + '</div></div></section>'
+  + '<section style="padding-top:0"><div class="wrap"><div class="sec-head"><div><h2>Athlete Air shorts</h2><p>The matching bottoms — for performance, “Cleanliness is next to godliness.”</p></div><a class="link-arrow" href="#/collection/athlete">All Athlete →</a></div>'+gridHTML(athlete)+'</div></section>'
+  + '<section class="band"><div class="wrap"><div class="sec-head"><div><h2>Worn by people who roll hard</h2><p>Quoted from the testimonials on the live <a href="https://thechiefbrand.com" target="_blank" rel="noopener">CHIEF. homepage</a> — athletes and partners, in their own words.</p></div></div><div class="quotes">'
+  + [["“Them Nogi sets are incredible”","Michael Pixley","IBJJF Champion & ADCC World Competitor"],["“All the gear is so ___ing good. Some of the best fitting gear I’ve ever worn”","Robert Degle","ADCC Open Champion"],["“You guys have the exact aesthetics I like”","PJ Barch","ADCC World Competitor"],["“Love the gear”","Dillon Danis","Mixed Martial Arts Fighter"],["“I love the aesthetics and the brand”","Victoria Anthony","USA Wrestling Team"],["“Probably the best rashguard product around”","Damon Nguyen","10th Planet Saigon"]].map(q=>'<figure class="quote" style="margin:0"><p>'+q[0]+'</p><footer><b>'+q[1]+'</b>'+q[2]+'</footer></figure>').join("")
+  + '</div></div></section>'
+  + '<section><div class="wrap"><div class="sec-head"><div><h2>Kids sets</h2><p>$90, sizes YXS–YXL. Check the kids chart — CHIEF. suggests sizing up 1–2 for growing room.</p></div><a class="link-arrow" href="#/page/kids-size-chart-nogi">Kids size chart →</a></div>'+gridHTML(kids)+'</div></section>'
+  + '<section style="padding-top:0"><div class="wrap"><div class="trust"><div><b>Free U.S. shipping over $150</b><p>One set plus anything small gets you there.</p></div><div><b>Ships in 1–3 business days</b><p>Tracking by email. Express available at checkout.</p></div><div><b>Secure payment</b><p>Major credit cards and PayPal, encrypted checkout.</p></div><div><b>Exchanges offered</b><p>Eligible items, subject to stock. Start by email — details in the FAQ.</p></div></div></div></section>'
+  + '<section class="band"><div class="wrap two"><div><span class="kick">Last, not first</span><h2 class="big" style="margin:10px 0">Great Taste Coffee</h2><p class="lede">Gear comes first here — but the coffee is real: a Vietnam + Ethiopia Arabica blend, smooth and rich. “The coffee is amazing… honestly, it’s 10/10” — Angel Perozo Prieto, brand strategist.</p><p style="margin-top:16px"><a class="btn" href="#/product/great-taste-coffee">Shop the coffee — $25</a></p></div><div><img src="'+img("great-taste-coffee",0)+'" alt="Great Taste Coffee"/></div></div></section>';
+  heroIdx=0; startHero();
+}
+function startHero(){
+  clearInterval(heroTimer);
+  heroTimer=setInterval(()=>{const t=document.getElementById("heroTrack"); if(!t){clearInterval(heroTimer);return} heroMove(1)},6000);
+}
+function heroGo(i){
+  const track=document.getElementById("heroTrack"); if(!track) return;
+  const n=track.children.length; heroIdx=((i%n)+n)%n;
+  track.style.transform="translateX(-"+(heroIdx*100)+"%)";
+  document.querySelectorAll(".hero-dot").forEach((d,j)=>d.classList.toggle("on",j===heroIdx));
+}
+function heroMove(d){heroGo(heroIdx+d)}
+function carScroll(btn,dir){const tr=btn.parentElement.querySelector(".car-track"); tr.scrollBy({left:dir*tr.clientWidth*0.8,behavior:"smooth"})}
+/* collection view */
+let collState={sort:"featured",avail:false};
+function viewCollection(handle){
+  collState={sort:"featured",avail:false};
+  renderCollection(handle);
+}
+function renderCollection(handle){
+  const meta=COLL_META[handle]||{t:handle,d:""};
+  let list=collProducts(handle);
+  const total=list.length;
+  if(collState.avail) list=list.filter(p=>availCount(p)>0);
+  if(collState.sort==="price-asc") list=list.slice().sort((a,b)=>a.pr-b.pr);
+  if(collState.sort==="price-desc") list=list.slice().sort((a,b)=>b.pr-a.pr);
+  if(collState.sort==="name") list=list.slice().sort((a,b)=>a.t.localeCompare(b.t));
+  app.innerHTML='<div class="wrap"><div class="crumbs"><a href="#/">Home</a> / '+esc(meta.t)+'</div>'
+  + '<section style="padding-top:18px"><div class="sec-head"><div><h2>'+esc(meta.t)+'</h2><p>'+esc(meta.d)+'</p></div><span class="note">'+total+' products</span></div>'
+  + '<div class="toolbar"><button class="chip'+(collState.avail?' on':'')+'" onclick="toggleAvail(\''+handle+'\')">In stock only</button>'
+  + '<select onchange="setSort(\''+handle+'\',this.value)" aria-label="Sort products"><option value="featured"'+(collState.sort==="featured"?" selected":"")+'>Sort: Featured</option><option value="price-asc"'+(collState.sort==="price-asc"?" selected":"")+'>Price: low to high</option><option value="price-desc"'+(collState.sort==="price-desc"?" selected":"")+'>Price: high to low</option><option value="name"'+(collState.sort==="name"?" selected":"")+'>Name A–Z</option></select>'
+  + '<a class="chip" style="text-decoration:none" href="#/page/all-size-chart">Size guide</a></div>'
+  + (list.length ? gridHTML(list) : '<div class="empty"><b>Nothing here right now.</b><br/>'+(handle==="gift-card" ? 'Gift cards are sold on the live store.' : 'Try clearing the “In stock only” filter, or join the notify list from any product page.')+'<br/><br/><a class="btn" href="https://thechiefbrand.com" target="_blank" rel="noopener">Open the live store</a></div>')
+  + '</section></div>';
+}
+function toggleAvail(h){collState.avail=!collState.avail;renderCollection(h);window.scrollTo(0,0)}
+function setSort(h,v){collState.sort=v;renderCollection(h);window.scrollTo(0,0)}
+/* product page (example pages, one per product kind) */
+let pdState={size:null,img:0};
+function chartFor(p){
+  if(/KIDS/.test(p.t)) return "kids";
+  if(p.ty==="T-Shirts") return "tee";
+  if(p.ty==="Shorts") return "shorts";
+  return "rash";
+}
+function chartHTML(kind){
+  if(kind==="kids") return '<div class="chart-scroll"><table class="chart"><tr><th>Size</th><th>Height (cm)</th><th>Weight (kg)</th><th>Age</th></tr>'+KIDS_ROWS.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>').join("")+'</table></div><p class="note" style="margin-top:8px">CHIEF. suggests choosing 1–2 sizes larger for comfort and longer wear. Children over 10 may fit Adult XS.</p>';
+  if(kind==="tee") return hwTable(TEE_ROWS)+'<p class="note" style="margin-top:8px">95% cotton / 5% spandex. Slightly muscle-shaped fit — size up if you are between sizes.</p>';
+  if(kind==="shorts") return '<p style="font-weight:700;margin:0 0 6px">Measurements (cm) — slim fit, lightweight stretch</p>'+measureTable(["XS","S","M","L","XL","2XL","3XL"],[["Length (A–B)","30","34","35","36","37","42","44"],["Waist (C–D)","30","32","33","36","36","39","39"],["Thigh (E–F)","25","28","30","30","32","36","38"]])+'<div style="height:10px"></div>'+hwTable(RASH_ROWS);
+  return hwTable(RASH_ROWS)+'<p class="note" style="margin-top:8px">Fabric loosens slightly with repeated use. Women’s sizes range 2XS–S; use weight for the best accuracy.</p>';
+}
+function viewProduct(h){
+  const p=P[h]; if(!p){viewHome();return}
+  const firstAvail=p.sz.find(s=>s[1]);
+  pdState={size:firstAvail?firstAvail[0]:null,img:0};
+  const kind=chartFor(p);
+  const soldOutSizes=p.sz.filter(s=>!s[1]&&s[0]!=="Default Title");
+  const oneSize = p.sz.length===1 && p.sz[0][0]==="Default Title";
+  const related = DATA.products.filter(x=>x.h!==h && x.ty===p.ty).slice(0,4);
+  const thumbs = Array.from({length:p.n},(_,i)=>i);
+  app.innerHTML='<div class="wrap"><div class="crumbs"><a href="#/">Home</a> / <a href="#/collection/'+(p.ty==="SET"?"set":p.ty==="Rashguard"?"rashguards":p.ty==="Shorts"?"shorts":p.ty==="T-Shirts"?"t-shirts":p.ty==="Coffee"?"coffee":"accessories")+'">'+esc(p.ty)+'</a> / '+esc(p.t)+'</div>'
+  + '<section style="padding-top:16px"><div class="pd"><div><div class="gal-main"><img id="galMain" src="'+img(h,0)+'" alt="'+esc(p.t)+'"/></div>'
+  + (p.n>1 ? '<div class="gal-thumbs">'+thumbs.map(i=>'<button class="'+(i===0?'on':'')+'" onclick="galGo(\''+h+'\','+i+',this)" aria-label="Photo '+(i+1)+'"><img src="'+img(h,i)+'" alt=""/></button>').join("")+'</div>' : '')
+  + '</div><div>'
+  + (p.pre?'<span class="badge" style="position:static;display:inline-block;margin-bottom:8px">Pre-order · ships in ~4–5 weeks</span>':'')
+  + '<h1>'+esc(p.t)+'</h1><div class="sub">'+esc(p.ty)+' · CreamAIR™ where it counts · Designed in Seoul</div>'
+  + '<div style="margin:12px 0 4px;font-size:1.25rem">'+priceHTML(p)+'</div>'+stockNote(p)
+  + (oneSize ? '' : '<div class="field" style="margin-top:16px"><label>Size '+(pdState.size?'— <span style="color:var(--accent)">'+pdState.size+'</span>':'')+'</label><div class="size-row" id="sizeRow">'
+    + p.sz.map(s=>{
+        const low = s[1] && p.sz.filter(x=>x[1]).length<=4;
+        return '<button class="size-pill'+(s[1]?'':' out')+(pdState.size===s[0]?' on':'')+'" '+(s[1]?'onclick="pdSize(this,\''+s[0].replace(/'/g,"")+'\')"':'disabled title="Sold out — notify me below"')+'>'+esc(s[0])+(s[1]&&low?'<span class="only">Few left</span>':'')+'</button>'}).join("")
+    + '</div></div>')
+  + '<div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button class="btn accent" style="flex:1;min-width:200px" id="addBtn" onclick="pdAdd(\''+h+'\')" '+(availCount(p)===0?'disabled':'')+'>'+(availCount(p)===0?'Sold out':'Add to bag — '+money(p.pr))+'</button></div>'
+  + (soldOutSizes.length ? '<div style="margin-top:14px"><b style="font-size:.92rem">Size sold out?</b><p class="note" style="margin:2px 0 8px">Sold out in: '+soldOutSizes.map(s=>s[0]).join(", ")+'. Get the restock email — no Instagram DM needed.</p>'+notifyFormHTML("Email for restock alerts")+'</div>' : '')
+  + finderHTML(kind==="kids"?"kids":kind==="tee"?"tee":"rash")
+  + '<details class="acc" open><summary>Description <span>+</span></summary><div class="acc-body"><p style="margin-top:0">'+esc(p.desc||"")+'</p>'
+  + (p.specs&&p.specs.length ? '<p style="margin-bottom:4px"><b style="color:var(--ink)">Fabric details</b></p><ul class="spec-list">'+p.specs.map(s=>'<li>'+esc(s)+'</li>').join("")+'</ul>' : '')
+  + '</div></details>'
+  + '<details class="acc"><summary>Size chart <span>+</span></summary><div class="acc-body">'+chartHTML(kind)+'</div></details>'
+  + '<details class="acc"><summary>Shipping &amp; returns <span>+</span></summary><div class="acc-body"><p style="margin-top:0">Free U.S. shipping on orders over $150. Orders are prepared and dispatched within 1–3 business days, with tracking by email. Express shipping is available at checkout. International orders may be subject to customs duties set by your country.</p><p>Returns are accepted on eligible items within 3 days of delivery, unworn and unwashed with tags attached; exchanges are offered subject to stock. Sale and limited-edition items are not eligible unless they arrive damaged or incorrect. Start a return at <a href="mailto:info@thechiefbrand.com">info@thechiefbrand.com</a>. Full details on the <a href="#/page/faq">FAQ page</a>.</p></div></details>'
+  + '</div></div></section>'
+  + (related.length ? '<section style="padding-top:0"><div class="sec-head"><div><h2>Complete the kit</h2></div><a class="link-arrow" href="#/collection/all-products">All products →</a></div>'+gridHTML(related)+'</section>' : '')
+  + '</div>';
+}
+function galGo(h,i,btn){document.getElementById("galMain").src=img(h,i);btn.parentElement.querySelectorAll("button").forEach(b=>b.classList.remove("on"));btn.classList.add("on")}
+function pdSize(btn,size){pdState.size=size;document.querySelectorAll("#sizeRow .size-pill").forEach(b=>b.classList.remove("on"));btn.classList.add("on")}
+function pdAdd(h){
+  const p=P[h];
+  if(p.sz.length>1||p.sz[0][0]!=="Default Title"){
+    if(!pdState.size){toast("Pick a size first");return}
+  }
+  addToCart(h,pdState.size); openCart();
+}
+/* ---------- info pages ---------- */
+function pageShell(title, kick, body){
+  return '<div class="wrap"><div class="crumbs"><a href="#/">Home</a> / '+esc(title)+'</div><section style="padding-top:14px"><span class="kick">'+esc(kick)+'</span><h1 style="font-size:clamp(1.7rem,4vw,2.6rem);font-weight:900;text-transform:uppercase;margin:8px 0 18px">'+esc(title)+'</h1>'+body+'</section></div>';
+}
+const FAQ_DATA=[
+ ["Orders & Shipping",[
+  ["When will my order ship?","Each order is carefully prepared and dispatched within 1–3 business days. During collection launches or limited releases, processing times may be slightly extended due to increased demand. Once your order has shipped, you will receive a confirmation email with tracking information."],
+  ["Do you ship internationally?","Yes. We offer global shipping excluding select regions: North Korea, Iran, Syria, Cuba, Russia, Belarus, Afghanistan, Yemen, Sudan / South Sudan, Somalia, and the Crimea, Donetsk and Luhansk regions. Shipping rates and delivery timelines are calculated at checkout based on your destination. International orders may be subject to customs duties or import taxes determined by your local authorities."],
+  ["How can I track my order?","Once your order has been dispatched, you will receive a tracking link via email to monitor your shipment in real time. If you have not received your tracking information, please contact our support team at info@thechiefbrand.com."],
+  ["Can I change or cancel my order after placing it?","We begin preparing orders shortly after they are placed to ensure timely dispatch. If you need to make changes or request a cancellation, please contact us at info@thechiefbrand.com as soon as possible. While we cannot guarantee modifications once processing has begun, we will always do our best to assist."],
+  ["Do you offer express shipping?","Yes. We offer express shipping to all destinations at checkout. Delivery times may vary depending on location and customs clearance."],
+  ["Will I have to pay customs or import duties?","International orders may be subject to customs duties, taxes, or import fees imposed by your country’s regulations. These charges are the responsibility of the customer and are not included in the order total at checkout."]]],
+ ["Sizing & Fit",[
+  ["How do your products fit?","Our garments are designed with a balance of comfort, structure, and modern silhouette in mind. Fit may vary slightly between collections and product categories. We recommend reviewing the product-specific sizing notes and measurement guide before purchasing — or use the size finder on any product page."],
+  ["Where can I find the size guide?","A detailed size guide is available on each product page, and all charts live on the size chart pages of this site. If you require further guidance, our team will be happy to assist."],
+  ["What size should I choose if I’m between sizes?","If you prefer a more tailored fit, we generally recommend sizing down. For a relaxed or oversized silhouette, consider sizing up. Fit preference is personal, and select products may be intentionally designed with a looser cut."],
+  ["Are your garments unisex?","Many of our pieces are designed with a unisex fit philosophy, allowing for versatile styling across different body types. Where applicable, product pages will specify fit recommendations."]]],
+ ["Product & Quality",[
+  ["What materials do you use?","Our exclusive CreamAIR fabrics are carefully sourced and imported from Italy to maintain the highest level of quality, durability and comfort in performance, through a one-of-one sweat absorption technology. Key features: ultra lightweight yet durable, and dries very quick for ultimate comfort."],
+  ["How should I care for my garments?","Follow the care instructions on the product label. In general: cold wash recommended, wash with similar colors, avoid high heat drying, avoid velcro items before laundry. Proper care will help maintain fabric integrity and fit over time."],
+  ["Will sold-out items restock?","Certain core products may be restocked periodically, while limited releases and collaborations may not return once sold out. Use the notify-me form on any sold-out product page, subscribe to the newsletter, or follow our social channels."],
+  ["Are your collections limited?","Many of our collections are produced in limited quantities to maintain exclusivity and uphold our approach to intentional production. Once a release is sold out, availability may not return."]]],
+ ["Returns & Exchanges",[
+  ["What is your return policy?","We accept returns on eligible items within 3 days of delivery, provided products are unworn, unwashed, and returned in original condition with all tags attached. Items marked as final sale or limited-release products may not be eligible for return."],
+  ["Do you offer exchanges?","Yes. We offer exchanges for eligible items, subject to stock availability. If your preferred size or item is unavailable, store credit or a refund may be offered in accordance with our policy."],
+  ["How do I start a return or exchange?","Please contact our support team at info@thechiefbrand.com with your order number and request details. Our team will guide you through the process and provide return instructions."],
+  ["Are sale or limited-edition items eligible for return?","Items marked as sale, final sale, or limited-edition releases may not be eligible for return or exchange unless the product arrives damaged or incorrect. Please review product details carefully before purchase."]]],
+ ["Collaborations",[
+  ["Do you offer brand collaborations?","Yes. We selectively partner with brands, gyms, creators, and communities that align with our vision, aesthetic, and values. Our collaborations are designed to create meaningful products with lasting impact."],
+  ["Can gyms, creators, or businesses collaborate with CHIEF.?","We welcome collaboration inquiries from all spectrum of businesses, athletes, creators, and communities seeking premium custom apparel solutions. For partnership opportunities, please contact us with your concept and project details."]]],
+ ["Payments & Security",[
+  ["What payment methods do you accept?","We accept major credit cards and PayPal as our main form of payment. Available payment options will be displayed securely at checkout."],
+  ["Is my payment information secure?","Yes. All transactions are processed through secure encrypted payment gateways to ensure your information remains protected. Chief Great Taste Officer does not store sensitive payment details."]]],
+ ["Brand & Community",[
+  ["What does Chief Great Taste Officer stand for?","Chief Great Taste Officer represents a commitment to elevated design, culture, and intentional living. Our brand exists at the intersection of performance, aesthetics, and identity — creating pieces designed to be worn with confidence both inside and outside the gym."],
+  ["How can I stay updated on new drops?","You can subscribe to our newsletter or follow us on social media for updates on new releases, collaborations, and exclusive launches."],
+  ["Do you offer ambassador or affiliate programs?","We occasionally work with athletes, creators, and community leaders who genuinely align with the brand. Partnership opportunities are reviewed selectively based on fit and shared vision."]]]
+];
+function viewPage(slug){
+  if(slug==="faq"){
+    app.innerHTML=pageShell("FAQ","Help", FAQ_DATA.map(sec=>'<div class="faq-sec"><h3>'+sec[0]+'</h3>'+sec[1].map(q=>'<details class="acc"><summary>'+q[0]+' <span>+</span></summary><div class="acc-body"><p style="margin-top:0">'+q[1]+'</p></div></details>').join("")+'</div>').join("") + '<p class="note" style="margin-top:24px">Still stuck? Email <a href="mailto:info@thechiefbrand.com">info@thechiefbrand.com</a>.</p>');
+    return;
+  }
+  if(slug==="our-stories"){
+    app.innerHTML=pageShell("Our Story","About us", '<div class="prose">'
+    + '<p><b>The mission.</b> To elevate everyday life through thoughtful design, exceptional craftsmanship, and an uncompromising pursuit of great taste.</p>'
+    + '<p><b>Brand DNA.</b> Built on the pursuit of refined taste. We create elevated performance activewear where technical innovation meets timeless design. Every piece is engineered for movement, crafted with precision, and designed to transition effortlessly beyond training. For those who move with purpose and live with taste.</p>'
+    + '<p><b>Signature CreamAIR™.</b> Developed exclusively for CHIEF., CreamAir™ delivers an exceptionally smooth hand feel with lightweight comfort, rapid moisture dispersion, and lasting breathability — built to perform without compromising refinement.</p>'
+    + '<p><b>Precision engineering.</b> Thoughtfully engineered from the ground up, creating a fit that moves naturally with the body through every transition. <b>Timeless aesthetics:</b> guided by minimalism and purpose, every collection embraces a restrained visual language rooted in simplicity, longevity, and enduring style.</p>'
+    + '<h2 class="big" style="margin:26px 0 10px">Founded 2023. In grappling. Expanding globally.</h2>'
+    + '<p>CHIEF., short for Chief Great Taste Officer, is more than a name — it’s a philosophy. It represents those who hold themselves to a higher standard in how they move, create, and live. Individuals who appreciate thoughtful design, refined taste, and uncompromising quality. Those who understand that true performance is measured not only by what you achieve, but by the standards you choose to uphold.</p>'
+    + '<p>Founded in 2023, CHIEF. began with a singular focus: creating elevated performance apparel inspired by Brazilian Jiu-Jitsu. By pairing technical innovation with timeless, understated design, we sought to redefine what performance apparel could look and feel like.</p>'
+    + '<p>As our community grew, so did our vision. Today, CHIEF. designs performance apparel worn across disciplines including MMA, Muay Thai, HYROX, CrossFit, running, strength training, yoga, tennis, pickleball and swimming. While every sport demands something different, they are united by the same pursuit — purposeful movement and uncompromising standards.</p>'
+    + '<p>In 2025, we expanded that philosophy beyond apparel with the introduction of Great Taste Coffee. More than a beverage, it represents another expression of the CHIEF. mindset, bringing people together through performance, culture, conversation, and a shared appreciation for great taste.</p>'
+    + '<p><b>The vision:</b> “We aim to be the epitome for cross cultural, modern, meaningful designs &amp; experience.”</p>'
+    + '<p style="margin-top:18px"><a class="btn" href="#/collection/original">Shop the originals</a> <a class="btn ghost" href="#/page/contact">Collaborate with us</a></p></div>');
+    return;
+  }
+  if(slug==="contact"){
+    const archive=[["Robert Degle — Rose Edition","Italy / United States","A rose over the chest as a tribute to his mother; flags of the nationality and hometown that matter most to him on both sleeves; a date of personal meaning; a Bible verse he chose himself on the back, with his name in Hangul beneath it.","CreamAir™"],["TMA","United States","Built on the original LUXE line, in grey and neon green — clean, but still premium.","CreamAir™"],["KAJJC","United States","Designed for a Korean community based in the United States. Their logo built from scratch: an eagle for America and a tiger for Korea, facing the same direction.","CreamAir™"],["Mint Hill","United States","The colorway leans straight into the gym’s name; white accents along the side keep an all-mint design sharp.","CreamAir™"],["Made in Xiaolin","United States","A short sleeve tee order. Red — the brand’s core color — paired with white, built to hold up as a team tee staff can wear too.","80% Cotton / 20% Acrylic"]];
+    app.innerHTML=pageShell("Contact & Collaborations","Get in touch", '<div class="prose">'
+    + '<p><b>Support:</b> <a href="mailto:info@thechiefbrand.com">info@thechiefbrand.com</a> — orders, sizing, returns.<br/><b>Instagram:</b> <a href="https://www.instagram.com/chiefgreattasteofficer/" target="_blank" rel="noopener">@chiefgreattasteofficer</a> — but sizing help now lives on the <a href="#/page/all-size-chart">size chart pages</a>, no DM needed.</p></div>'
+    + '<h2 class="big" style="margin:30px 0 8px">Built on other people’s mats</h2><div class="prose"><p>One of the things we believe about jiu-jitsu is that you can’t do it alone, and the same is true of our partnerships. Through collaboration, we build a wider network and deeper experience, carry our brand into new places, and most importantly, help our partners step onto the mats with full confidence in a rash guard built to the highest standard. That’s why we put everything we have into every single design.</p><p><b>50+ projects.</b> Best design, best quality: wherever a valuable partner calls, we bring our best to build something unique.</p></div>'
+    + '<div class="quotes" style="margin-top:18px">'+archive.map(a=>'<figure class="quote" style="margin:0"><footer style="margin-bottom:8px"><b>'+a[0]+'</b>'+a[1]+' · Fabric: '+a[3]+'</footer><p style="font-size:.95rem;font-weight:500">'+a[2]+'</p></figure>').join("")+'</div>'
+    + '<p style="margin-top:22px"><a class="btn accent" href="mailto:info@thechiefbrand.com">Start a collaboration</a> <a class="btn ghost" href="#/collection/collab">Shop collaborations</a></p>');
+    return;
+  }
+  if(slug==="size"){
+    app.innerHTML=pageShell("Rashguard Size Chart","Size guide", finderHTML("rash")+'<div style="height:18px"></div><div class="prose"><p>Our rashguards follow international standards, designed for comfort and performance. The fabric loosens slightly with repeated use. Women’s sizes range from 2XS to S, with 2XS and XS being the most common. Please use your weight for the best accuracy.</p></div>'+chartHTML("rash")+'<p style="margin-top:16px"><a class="link-arrow" href="#/page/all-size-chart">See all size charts →</a></p>');
+    return;
+  }
+  if(slug==="adult-size-chart-shorts"){
+    app.innerHTML=pageShell("Shorts Size Chart","Size guide", finderHTML("rash")+'<div style="height:18px"></div><div class="prose"><p>Our sizes follow international standards with a slimmer fit. The lightweight, stretchy fabric is designed for comfort and natural movement. A–B: length (top waistband to hem). C–D: waist (across waistband, flat). E–F: thigh (across leg opening, flat).</p></div>'+chartHTML("shorts"));
+    return;
+  }
+  if(slug==="adult-size-chart-t"){
+    app.innerHTML=pageShell("T-Shirt Size Chart","Size guide", finderHTML("tee")+'<div style="height:18px"></div><div class="prose"><p>Our T-shirts use 95% cotton and 5% spandex, giving you breathability, comfort, and natural stretch for daily wear. The fit is slightly muscle-shaped to follow your body. A–B: length (shoulder to hem). C–D: width (across chest, flat). E–F: shoulder. G–H: sleeve.</p></div>'+measureTable(["XS","S","M","L","XL","2XL","3XL"],[["Length (A–B)","58","61","65","68","71.5","73","75"],["Width (C–D)","44","46.5","49","52","54","55","58"],["Shoulder (E–F)","37","39","41","43","46","47","49"],["Sleeve (G–H)","18","19","20.5","21.5","22","23","24"]])+'<div style="height:12px"></div>'+hwTable(TEE_ROWS));
+    return;
+  }
+  if(slug==="kids-size-chart-nogi"){
+    app.innerHTML=pageShell("Kids Size Chart — No-Gi","Size guide", finderHTML("kids")+'<div style="height:18px"></div>'+chartHTML("kids")+'<div class="prose" style="margin-top:12px"><p>For competition, select the size that best matches height and weight for a tighter fit.</p></div><p><a class="btn" href="#/collection/kids">Shop kids sets — $90</a></p>');
+    return;
+  }
+  if(slug==="all-size-chart"){
+    app.innerHTML=pageShell("All Size Charts","Size guide", finderHTML("rash")
+    + '<h2 class="big" style="margin:30px 0 10px">Rashguard</h2>'+chartHTML("rash")
+    + '<h2 class="big" style="margin:30px 0 10px">Shorts</h2>'+chartHTML("shorts")
+    + '<h2 class="big" style="margin:30px 0 10px">T-Shirt</h2>'+chartHTML("tee")
+    + '<h2 class="big" style="margin:30px 0 10px">Kids</h2>'+chartHTML("kids")
+    + '<p class="note" style="margin-top:16px">Between sizes? Tailored fit — size down. Relaxed fit — size up. Sizing questions: <a href="mailto:info@thechiefbrand.com">info@thechiefbrand.com</a>.</p>');
+    return;
+  }
+  if(slug==="coming-soon"){
+    app.innerHTML=pageShell("Coming Soon","Next drops", '<div class="prose"><p>New editions and restocks are in production. Core products restock periodically; limited releases and collaborations may not return once sold out. Leave an email and hear about the next drop first.</p></div><div style="max-width:520px;margin-top:14px">'+notifyFormHTML("Email for drop alerts")+'</div><p style="margin-top:22px"><a class="btn" href="#/collection/all-products">Shop what’s live now</a></p>');
+    return;
+  }
+  viewHome();
+}
+function viewFixed(){
+  const probs=["No story on the homepage — no who it’s for, no why CreamAIR™ is better, just products","Products duplicated on the homepage","No reviews or athlete proof for a $149 premium set","Core sizes M, L, XL sold out with no waitlist","Product pages repeat the description twice, and repeat delivery/payment lines three times","Sizing help is “DM us on Instagram” — friction at the exact moment of buying","Coffee and lifestyle products dilute the core gear","CHIEF vs CGTO never explained"];
+  const fixes=["Story hero up top: CHIEF = Chief Great Taste Officer, who it’s for, and a CreamAIR™ proof section","Every product appears once per page — curated best sellers, no duplicates","Real athlete quotes from the live homepage, front and center","Notify-me restock form on every sold-out size","One clean description per product; shipping and payment stated once","On-page size finder (height + weight) plus full charts — no DM needed","Core gear first in every listing; coffee and lifestyle come last","The name is explained in the hero, the story page, and the footer"];
+  app.innerHTML='<div class="wrap"><div class="crumbs"><a href="#/">Home</a> / What this redesign fixes</div><section style="padding-top:14px"><span class="kick">For Kyu — the review</span><h1 style="font-size:clamp(1.7rem,4vw,2.6rem);font-weight:900;text-transform:uppercase;margin:8px 0 8px">What was wrong, what this mockup does</h1><p class="lede" style="max-width:64ch">Every page of thechiefbrand.com was read first — homepage, all collections, all 118 products, all 9 info pages. This mockup remakes all of it: homepage, every collection, a full product page per product type, and every info page.</p><div style="height:20px"></div><div class="fix-grid"><div class="prob"><h3>Problems on the current site</h3><ul>'+probs.map(p=>'<li>'+p+'</li>').join("")+'</ul></div><div><h3>Fixed in this mockup</h3><ul>'+fixes.map(p=>'<li>'+p+'</li>').join("")+'</ul></div></div><p style="margin-top:20px"><a class="btn" href="#/">See the homepage</a> <a class="btn ghost" href="#/collection/all-products">Browse the full catalog</a></p></section></div>';
+}
+/* ---------- router ---------- */
+function route(){
+  closeCart(); closeModal();
+  document.getElementById("mainnav").classList.remove("open");
+  const hash=location.hash.replace(/^#\/?/,"");
+  const parts=hash.split("/");
+  clearInterval(heroTimer);
+  if(parts[0]==="collection"&&parts[1]) viewCollection(parts[1]);
+  else if(parts[0]==="product"&&parts[1]) viewProduct(parts[1]);
+  else if(parts[0]==="page"&&parts[1]) viewPage(parts[1]);
+  else if(parts[0]==="fixed") viewFixed();
+  else viewHome();
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);
+document.getElementById("burger").addEventListener("click",()=>document.getElementById("mainnav").classList.toggle("open"));
+document.getElementById("cartBtn").addEventListener("click",openCart);
+document.getElementById("cartClose").addEventListener("click",closeCart);
+document.getElementById("overlay").addEventListener("click",closeCart);
+document.getElementById("searchBtn").addEventListener("click",openSearch);
+document.getElementById("modalX").addEventListener("click",closeModal);
+document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
+renderCart();
+route();
+</script>
+</body>
+</html>
