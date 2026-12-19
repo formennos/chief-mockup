@@ -509,7 +509,7 @@ function startHero(){
 function heroGo(i){
   const track=document.getElementById("heroTrack"); if(!track) return;
   const n=track.children.length; heroIdx=((i%n)+n)%n;
-  track.style.transform="translateX(-"+(heroIdx*100)+"%)";
+  for(let j=0;j<n;j++){track.children[j].classList.toggle("on",j===heroIdx);}
   document.querySelectorAll(".hero-dot").forEach((d,j)=>d.classList.toggle("on",j===heroIdx));
 }
 function heroMove(d){heroGo(heroIdx+d)}
